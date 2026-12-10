@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DP-300 Complete Study Guide</title>
+<meta name="claude:search" content="A long study guide for the Microsoft DP-300 Azure SQL administrator exam, organized by the five official skill domains with tables, T-SQL examples and exam traps. Readers work through each domain, then take a 90-question practice exam with click-to-reveal answers and a saved readiness checklist. Clean reading layout with a side contents menu that becomes a drawer on phones.">
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1d1d1f; --muted: #5f5f66; --line: #e3e0d8;
+    --card: #ffffff; --accent: #0a5cad; --accent-soft: #e8f0fa;
+    --you: #fff6e0; --you-line: #e6b94a; --trap: #fdecec; --trap-line: #d9534f;
+    --code: #f3f1ec; --ok: #1d7a46;
+  }
+  :root[data-theme=dark] {
+      --bg: #17171a; --fg: #ececf0; --muted: #a4a4ad; --line: #2e2e34;
+      --card: #1f1f23; --accent: #6fb0f5; --accent-soft: #1d2a3a;
+      --you: #2e2715; --you-line: #a7862f; --trap: #351d1d; --trap-line: #c0504d;
+      --code: #26262b; --ok: #5cc98a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme=light]) {
+      --bg: #17171a; --fg: #ececf0; --muted: #a4a4ad; --line: #2e2e34;
+      --card: #1f1f23; --accent: #6fb0f5; --accent-soft: #1d2a3a;
+      --you: #2e2715; --you-line: #a7862f; --trap: #351d1d; --trap-line: #c0504d;
+      --code: #26262b; --ok: #5cc98a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; }
+  .wrap { display: grid; grid-template-columns: 270px minmax(0, 1fr); max-width: 1320px; margin: 0 auto; }
+  nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 16px 40px;
+    border-right: 1px solid var(--line); font-size: 14px; }
+  nav a { display: block; color: var(--muted); text-decoration: none; padding: 3px 8px; border-radius: 6px; }
+  nav a:hover { background: var(--accent-soft); color: var(--fg); }
+  nav .l1 { color: var(--fg); font-weight: 600; margin-top: 10px; }
+  main { padding: 32px 48px 120px; max-width: 980px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 26px; margin: 64px 0 8px; padding-top: 12px; border-top: 2px solid var(--line); }
+  h3 { font-size: 20px; margin: 36px 0 8px; color: var(--accent); }
+  h4 { font-size: 16px; margin: 22px 0 6px; }
+  p, li { max-width: 78ch; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .weight { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 99px;
+    background: var(--accent-soft); color: var(--accent); vertical-align: middle; margin-left: 8px; }
+  .obj { font-size: 14px; color: var(--muted); border-left: 3px solid var(--line); padding: 4px 12px; margin: 8px 0 16px; }
+  .obj li { max-width: none; }
+  .you, .trap, .note { border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+  .you { background: var(--you); border-left: 4px solid var(--you-line); }
+  .trap { background: var(--trap); border-left: 4px solid var(--trap-line); }
+  .note { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+  .you b:first-child, .trap b:first-child, .note b:first-child { display: block; margin-bottom: 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: 14px; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  code { font: 13px/1.5 "SF Mono", Menlo, monospace; background: var(--code); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code); padding: 12px 14px; border-radius: 8px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  .q { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+  .q .qn { font-weight: 700; color: var(--accent); margin-right: 6px; }
+  .q .tag { font-size: 12px; color: var(--muted); float: right; }
+  .q ol, .q ul { margin: 8px 0; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14px; }
+  details[open] summary { margin-bottom: 6px; }
+  .ans { color: var(--ok); font-weight: 700; }
+  .check li { list-style: none; margin-left: -20px; }
+  .check input { margin-right: 8px; transform: scale(1.1); }
+  .toolbar { position: fixed; right: 18px; bottom: 18px; display: flex; gap: 8px; z-index: 30; }
+  .toolbar button { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--card); color: var(--fg); cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .toolbar button:focus-visible, summary:focus-visible, nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #menuBtn, .scrim { display: none; }
+
+  /* ---- every screen size ---- */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 16px; }
+  body { overflow-x: clip; }
+  main, nav, .wrap > * { min-width: 0; }
+  p, li, td, th { overflow-wrap: break-word; }
+  td code, th code, p code, li code { overflow-wrap: anywhere; }
+  .tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 20px; }
+  .tscroll > table { margin: 0; }
+  .tscroll.more::before { content: "Swipe the table sideways \2192"; position: sticky; left: 0; display: block; font-size: 12px; color: var(--muted); padding: 0 0 4px; }
+  img, svg { max-width: 100%; height: auto; }
+
+  /* ---- tablets and small laptops: contents become a drawer ---- */
+  @media (max-width: 1000px) {
+    .wrap { display: block; }
+    main { padding: 24px 28px 110px; max-width: 860px; margin: 0 auto; }
+    nav { position: fixed; z-index: 50; top: 0; left: 0; bottom: 0; width: min(320px, 86vw); height: auto;
+      background: var(--bg); box-shadow: 4px 0 24px rgba(0,0,0,.25); transform: translateX(-105%);
+      transition: transform .22s ease; padding: max(20px, env(safe-area-inset-top)) 16px max(40px, env(safe-area-inset-bottom)); }
+    nav a { padding: 9px 10px; font-size: 15px; }
+    body.menu-open nav { transform: none; }
+    .scrim { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.4); }
+    body.menu-open .scrim { display: block; }
+    body.menu-open { overflow: hidden; }
+    #menuBtn { display: inline-block; }
+    table.mid { min-width: 560px; }
+    table.wide { min-width: 820px; }
+  }
+
+  /* ---- phones ---- */
+  @media (max-width: 600px) {
+    body { font-size: 16px; line-height: 1.55; }
+    main { padding: 16px 14px 120px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 22px; margin-top: 44px; }
+    h3 { font-size: 18px; margin-top: 28px; }
+    .weight { display: table; margin: 6px 0 0; }
+    table { font-size: 13px; }
+    th, td { padding: 6px 8px; }
+    pre { font-size: 12px; padding: 10px; margin-left: -4px; margin-right: -4px; }
+    .q { padding: 12px 12px; }
+    .q .tag { float: none; display: block; margin-bottom: 4px; }
+    .q ol, .q ul, ul, ol { padding-left: 22px; }
+    .you, .trap, .note { padding: 10px 12px; }
+    summary { padding: 10px 0; }
+    .check li { margin-left: -14px; padding: 6px 0; }
+    .check input { transform: scale(1.3); margin-right: 12px; }
+    .toolbar { left: 0; right: 0; bottom: 0; justify-content: center; gap: 6px; background: var(--bg); border-top: 1px solid var(--line);
+      padding: 8px 10px max(8px, env(safe-area-inset-bottom)); }
+    .toolbar button { box-shadow: none; }
+    .toolbar button { flex: 1 1 0; min-height: 44px; font-size: 14px; padding: 8px 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { nav { transition: none; } html { scroll-behavior: auto; } }
+  @media print { nav, .toolbar, .scrim { display: none !important; } .tscroll { overflow: visible; } table.mid, table.wide { min-width: 0; } .wrap { display: block; } main { max-width: none; padding: 0; }
+    details { display: block; } details > * { display: block !important; } h2 { break-before: page; } .q { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav id="toc" aria-label="Contents">
+  <a class="l1" href="#start">Start here</a>
+  <a href="#exam">Exam facts &amp; format</a>
+  <a href="#delta">On-prem DBA → Azure map</a>
+  <a href="#plan">3-week plan</a>
+  <a class="l1" href="#d1">1 · Data platform (15–20%)</a>
+  <a href="#d1-offer">Choosing an offering</a>
+  <a href="#d1-tiers">Models &amp; tiers</a>
+  <a href="#d1-arc">Arc, Fabric, hybrid, patching</a>
+  <a href="#d1-scale">Scale &amp; performance config</a>
+  <a href="#d1-part">Partitioning, compression, sharding</a>
+  <a href="#d1-mig">Migration</a>
+  <a class="l1" href="#d2">2 · Security (20–25%)</a>
+  <a href="#d2-auth">Authentication &amp; authorization</a>
+  <a href="#d2-net">Network</a>
+  <a href="#d2-enc">Encryption</a>
+  <a href="#d2-comp">Compliance controls</a>
+  <a class="l1" href="#d3">3 · Monitor &amp; optimize (20–25%)</a>
+  <a href="#d3-mon">Monitoring sources</a>
+  <a href="#d3-qs">Query Store &amp; plans</a>
+  <a href="#d3-block">Blocking &amp; DMVs</a>
+  <a href="#d3-maint">Maintenance &amp; tuning</a>
+  <a href="#d3-iqp">IQP &amp; scoped config</a>
+  <a class="l1" href="#d4">4 · Automation (15–20%)</a>
+  <a href="#d4-agent">SQL Agent</a>
+  <a href="#d4-iac">ARM / Bicep / CLI / PowerShell</a>
+  <a href="#d4-elastic">Elastic jobs &amp; alerts</a>
+  <a class="l1" href="#d5">5 · HA/DR (20–25%)</a>
+  <a href="#d5-plan">Strategy by RPO/RTO</a>
+  <a href="#d5-backup">Backup &amp; restore</a>
+  <a href="#d5-geo">Geo-replication &amp; failover groups</a>
+  <a href="#d5-vm">AG / FCI / log shipping on VMs</a>
+  <a class="l1" href="#numbers">Numbers to memorize</a>
+  <a class="l1" href="#practice">Practice exam (82 core + 8 bonus)</a>
+  <a class="l1" href="#ready">Readiness checklist</a>
+  <a class="l1" href="#sources">Sources</a>
+</nav>
+
+<main>
+<h1 id="start">DP-300: Administering Microsoft Azure SQL Solutions</h1>
+<p class="sub">Complete study guide · built 10 Dec 2026 against the official skills outline <b>"as of October 27, 2026"</b> · written for a DBA with 3 years of hands-on SQL Server 2017/2019/2022 (Always On AGs, installation, authentication, some tuning).</p>
+
+<div class="note"><b>How to use this file</b>
+Read one domain, then take that domain's questions in the <a href="#practice">practice exam</a>. Answers are hidden: click <i>Show answer</i>. The yellow <b>"For you"</b> boxes show where your on-prem skills carry over and where Azure behaves differently. The red <b>"Exam trap"</b> boxes list mistakes the exam is designed to catch. Checkboxes in the <a href="#ready">readiness checklist</a> are saved in this browser. To print or save as PDF: File → Print (all answers expand).</div>
+
+<div class="note"><b>Version 2 change log · 10 Dec 2026</b>
+Corrected Azure SQL Database RCSI/PVS behavior; expanded MI update policies to SQL Server 2022, SQL Server 2025, and Always-up-to-date; qualified TLS 1.3 and zone-redundancy prerequisites; clarified DTU/vCore sizing; removed the unsupported fixed question-count estimate; added an SSMS GUI permissions walkthrough; and expanded the practice bank to 82 core + 8 bonus questions. The exam-domain weights remain Microsoft's published ranges.<br><b>v2.1 (fact-check):</b> replaced five practice questions that repeated earlier ones (Q63, Q78, Q79, Q80, Q82) with new topics: scheduled scaling, backup storage redundancy, contained AGs, planned vs forced failover, classification with auditing. Fixed the week-2 question range. Added the Linux TLS 1.3 detail, the MI default update policy, and the Hyperscale zone-redundancy requirement.</div>
+<div class="trap"><b>About "exam dumps"</b>
+I did not use braindump sites. They publish leaked live exam questions, which breaks the Microsoft exam agreement (Microsoft can revoke the certification and ban you from future exams), and their answers are often wrong. Instead, the 82 core practice questions here are written new, in the same formats the real exam uses: scenario, choose-two, Yes/No series, ordering, and T-SQL. Pair them with Microsoft's own <b>free Practice Assessment</b> (link in <a href="#sources">Sources</a>), which is the closest legitimate thing to the real exam.</div>
+
+<h2 id="exam">Exam facts &amp; format</h2>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Certification</td><td>Microsoft Certified: Azure Database Administrator Associate</td></tr>
+<tr><td>Passing score</td><td>700 / 1000 (scaled; it is not 70% of questions)</td></tr>
+<tr><td>Length</td><td>100 minutes. Microsoft does not publish a fixed question count; the number and mix of items can vary. Interactive items and case studies may appear.</td></tr>
+<tr><td>Open book</td><td>Associate exams let you open <b>Microsoft Learn</b> in a split window during the exam (no other sites). It is slow. Use it only to check one fact, such as a DMV name or a limit.</td></tr>
+<tr><td>Renewal</td><td>Every 12 months. Free online renewal assessment on Microsoft Learn.</td></tr>
+<tr><td>Question style</td><td>Mostly "choose the best option for the requirement at the lowest cost / least admin effort". Read the <i>constraint words</i>: <b>minimize cost</b>, <b>minimize administrative effort</b>, <b>minimize downtime</b>, <b>without code changes</b>.</td></tr>
+<tr><td>GA vs preview</td><td>Most questions cover generally available features. Preview features show up only when widely used.</td></tr>
+</table>
+
+<h3>Skill groups and weights</h3>
+<table>
+<tr><th>#</th><th>Domain</th><th>Weight</th><th>Your head start</th></tr>
+<tr><td>1</td><td>Plan and implement data platform resources</td><td>15–20%</td><td>Low: mostly cloud-only ideas</td></tr>
+<tr><td>2</td><td>Implement a secure environment</td><td>20–25%</td><td>Medium: you know logins/users/TDE; Entra ID, network and Ledger are new</td></tr>
+<tr><td>3</td><td>Monitor, configure, and optimize database resources</td><td>20–25%</td><td>Medium-high: the engine is the same; the Azure tools are new</td></tr>
+<tr><td>4</td><td>Configure and manage automation of tasks</td><td>15–20%</td><td>Medium: you know Agent; elastic jobs and IaC are new</td></tr>
+<tr><td>5</td><td>Plan and configure HA/DR</td><td>20–25%</td><td><b>High</b>: AGs carry over; geo-replication and failover groups are new</td></tr>
+</table>
+
+<h2 id="delta">On-prem DBA → Azure map</h2>
+<p>The quickest way to learn: map what you already do to its Azure equivalent.</p>
+<table>
+<tr><th>You do this on-prem</th><th>SQL Server on Azure VM</th><th>Azure SQL Managed Instance</th><th>Azure SQL Database</th></tr>
+<tr><td>Install / patch SQL Server</td><td>You do it (marketplace image; Azure Update Manager for patching)</td><td>Microsoft does it (evergreen; update policy: SQL Server 2022, SQL Server 2025, or Always-up-to-date)</td><td>Microsoft does it</td></tr>
+<tr><td>Always On AG</td><td>Yes, you build the WSFC, listener and quorum</td><td>Built in (BC tier); <b>MI link</b> = distributed AG to/from SQL Server</td><td>Built in (invisible); geo-replication for DR</td></tr>
+<tr><td>Failover Cluster Instance</td><td>Yes (Azure shared disks, Premium file share, S2D)</td><td>N/A</td><td>N/A</td></tr>
+<tr><td>BACKUP / RESTORE</td><td>Yes; to disk, URL, or automated</td><td>Automated; you may run <code>COPY_ONLY</code> to URL; <code>RESTORE FROM URL</code> allowed</td><td>Automated only; no BACKUP command; restore = new DB via portal/CLI</td></tr>
+<tr><td>SQL Server Agent</td><td>Yes</td><td>Yes</td><td><b>No</b> → elastic jobs, Azure Automation, Logic Apps</td></tr>
+<tr><td>Windows / SQL logins</td><td>Yes (+ Entra ID on 2022 via Arc)</td><td>SQL + Entra logins (no Windows AD logins unless Windows auth for Entra principals via Kerberos)</td><td>SQL + Entra; contained users are normal</td></tr>
+<tr><td>Cross-database queries</td><td>Yes</td><td>Yes</td><td>No (elastic query only)</td></tr>
+<tr><td>CLR, linked servers, Service Broker, DB Mail</td><td>Yes</td><td>Yes (with some limits)</td><td>No</td></tr>
+<tr><td>Resource Governor</td><td>Yes</td><td>Yes</td><td>No (service tier = resource limit)</td></tr>
+<tr><td>Filegroups, files, tempdb sizing</td><td>Yes</td><td>Limited (files yes, but storage is managed)</td><td>No (PRIMARY only)</td></tr>
+<tr><td>sysadmin</td><td>Yes</td><td>Yes (server admin)</td><td>No. The server admin is <code>dbo</code> in each DB plus special <code>##MS_...##</code> server roles</td></tr>
+<tr><td>Instance-level DMVs (<code>sys.dm_os_*</code>)</td><td>Yes</td><td>Yes</td><td>Mostly database-scoped: <code>sys.dm_db_*</code>; need <code>VIEW DATABASE STATE</code></td></tr>
+</table>
+<div class="you"><b>For you</b>
+Everything you know about the <i>engine</i> (indexes, plans, statistics, locking, AG internals, backups on VMs) is tested and still true. Spend most of your time on the <i>control plane</i>: purchasing models, service tiers, Entra ID, networking, built-in backups, geo-replication, failover groups, elastic jobs, ARM/Bicep. Those are the questions an on-prem DBA usually misses.</div>
+
+<h2 id="plan">3-week plan to exam-ready</h2>
+<table>
+<tr><th>Week</th><th>Study</th><th>Practice</th></tr>
+<tr><td>1</td><td>Domain 1 (all) + Domain 2 (all). These hold the most new material for you.</td><td>Practice questions 1–32 and the security extension (81–82). Re-read every topic you missed.</td></tr>
+<tr><td>2</td><td>Domain 3, 4 and 5. Skim what you know; slow down on Query Store, automatic tuning, IQP, elastic jobs, failover groups, backups.</td><td>Questions 33–80 and the bonus HA/DR set. Then <a href="#numbers">Numbers to memorize</a>.</td></tr>
+<tr><td>3</td><td>Weak spots only. Do the hands-on items in the readiness checklist.</td><td>Microsoft's current AI Skills Navigator Practice Assessment twice (aim for 85%+ before booking); the legacy Learn assessment is no longer updated. Take the exam sandbox demo to learn the interface.</td></tr>
+</table>
+
+<!-- ================================================================ -->
+<h2 id="d1">Domain 1 · Plan and implement data platform resources <span class="weight">15–20%</span></h2>
+<div class="obj"><b>Official objectives</b>
+<ul>
+<li><b>Plan and deploy Azure SQL solutions:</b> recommend a database offering; choose an automated deployment method; use cases for Azure Arc-enabled SQL; use cases for Azure SQL Database in Microsoft Fabric; plan table partitioning; recommend a sharding solution; deploy database offerings; deploy hybrid SQL Server solutions; apply patches and updates for hybrid and IaaS.</li>
+<li><b>Configure resources for scale and performance:</b> SQL Database; Managed Instance; SQL Server on Azure VMs; table partitioning; data compression.</li>
+<li><b>Plan and implement a migration strategy:</b> evaluate requirements; online vs offline; implement online; implement offline; migrate to Azure; migrate between Azure SQL services; MI database copy and move; troubleshoot a migration.</li>
+</ul></div>
+
+<h3 id="d1-offer">Choosing an offering</h3>
+<table>
+<tr><th>Requirement in the question</th><th>Answer</th></tr>
+<tr><td>Full OS access, third-party software on the server, SSIS/SSRS/SSAS on the same box, a specific SQL version (e.g. 2016), FCI, or features MI lacks (e.g. FILESTREAM, PolyBase scale-out)</td><td><b>SQL Server on Azure VM</b> (IaaS)</td></tr>
+<tr><td>Lift-and-shift with near-100% compatibility: SQL Agent, cross-database queries, CLR, linked servers, Service Broker, Database Mail; VNet isolation; least admin effort</td><td><b>Azure SQL Managed Instance</b> (PaaS)</td></tr>
+<tr><td>New cloud app, one database, least admin, built-in HA, serverless or auto-scale</td><td><b>Azure SQL Database</b> (single DB)</td></tr>
+<tr><td>Many databases with unpredictable, non-overlapping peaks (SaaS, one DB per tenant)</td><td><b>Elastic pool</b> (SQL DB) or <b>instance pool</b> (small MIs)</td></tr>
+<tr><td>Database larger than 4 TB, fast backups/restores of huge DBs, fast scale-out with read replicas</td><td><b>Hyperscale</b> (up to 128 TB)</td></tr>
+<tr><td>SQL Server stays on-prem or in another cloud, but you want Azure management, Defender, Entra auth, PAYG licensing</td><td><b>SQL Server enabled by Azure Arc</b></td></tr>
+<tr><td>Developers building an app in Microsoft Fabric who need an OLTP database whose data is automatically available in OneLake for analytics</td><td><b>SQL database in Microsoft Fabric</b></td></tr>
+</table>
+
+<h3 id="d1-tiers">Purchasing models &amp; service tiers</h3>
+<h4>DTU vs vCore</h4>
+<table>
+<tr><th></th><th>DTU</th><th>vCore</th></tr>
+<tr><td>What you buy</td><td>A bundle of CPU + memory + IO</td><td>Compute and storage chosen separately; pick the hardware generation</td></tr>
+<tr><td>Tiers</td><td>Basic, Standard, Premium</td><td>General Purpose, Business Critical, Hyperscale</td></tr>
+<tr><td>Azure Hybrid Benefit</td><td><b>No</b></td><td><b>Yes</b> (provisioned compute; not serverless)</td></tr>
+<tr><td>Reserved capacity</td><td>No</td><td>Yes (1 or 3 year; not serverless)</td></tr>
+<tr><td>Serverless</td><td>No</td><td>Yes (GP and Hyperscale)</td></tr>
+<tr><td>Available for</td><td>SQL DB only</td><td>SQL DB and MI (MI is vCore only)</td></tr>
+</table>
+<p><b>Only a rough sizing heuristic:</b> 100 DTU Standard ≈ 1 vCore General Purpose and 125 DTU Premium ≈ 1 vCore Business Critical are sometimes used as initial estimates, not as a supported one-to-one conversion. Size from measured CPU, data IO, log IO, memory pressure, concurrency, and latency under representative load.</p>
+
+<h4>vCore service tiers</h4>
+<table>
+<tr><th></th><th>General Purpose</th><th>Business Critical</th><th>Hyperscale</th></tr>
+<tr><td>Architecture</td><td>Compute separate from remote premium storage (like an FCI: one node, storage reattached on failover)</td><td>Local SSD; Always On AG of 4 replicas (1 primary + 3 secondaries)</td><td>Compute + page servers + log service + Azure storage snapshots</td></tr>
+<tr><td>Read scale-out</td><td>No</td><td><b>Yes, 1 readable secondary at no extra cost</b> (<code>ApplicationIntent=ReadOnly</code>)</td><td>HA replicas (0–4) + named replicas (up to 30)</td></tr>
+<tr><td>Max size (SQL DB)</td><td>4 TB</td><td>4 TB</td><td>128 TB</td></tr>
+<tr><td>IO latency</td><td>~5–10 ms</td><td>~1–2 ms</td><td>Varies (local cache on compute)</td></tr>
+<tr><td>In-memory OLTP</td><td>No</td><td>Yes</td><td>No</td></tr>
+<tr><td>Typical use</td><td>Most workloads, budget</td><td>Low latency, fast failover, read offload</td><td>Very large DBs, fast restore, rapid scale</td></tr>
+</table>
+<div class="trap"><b>Exam trap</b>
+"Read-only reporting replica at no extra cost" = Business Critical (or Premium DTU) <i>read scale-out</i>, not geo-replication. Geo-replication secondaries are billed. Hyperscale can't be reverse-migrated to other tiers except within a limited window after migrating to Hyperscale; treat it as a one-way door in exam scenarios.</div>
+
+<h4>Serverless (SQL DB, vCore)</h4>
+<ul>
+<li>Set <b>min vCores</b> and <b>max vCores</b>; compute scales automatically between them. Billed per second for vCores <i>and memory</i> actually used (with a minimum based on min vCores).</li>
+<li><b>Auto-pause delay</b> (GP only; minimum 15 minutes; can be disabled). While paused you pay storage only. The first connection after pause fails or waits while it resumes, so it suits dev/test and intermittent workloads, not latency-sensitive apps.</li>
+<li>Some features stop auto-pause (e.g., geo-replication, long-term retention backups being taken, elastic job agent DB).</li>
+<li>No AHB and no reserved capacity on serverless.</li>
+</ul>
+
+<h4>Managed Instance specifics</h4>
+<ul>
+<li>Lives in a <b>dedicated subnet</b> of your VNet, delegated to <code>Microsoft.Sql/managedInstances</code>. Plan the subnet size up front (scaling and updates need spare IPs).</li>
+<li>Tiers: General Purpose (incl. <b>Next-gen GP</b> with more flexible IOPS/storage) and Business Critical.</li>
+<li>Public endpoint (optional) uses port <b>3342</b>; inside the VNet it is 1433.</li>
+<li><b>Instance pools</b>: pre-provisioned compute for many small MIs (e.g., 2-vCore instances).</li>
+<li><b>Update policy</b>: <i>SQL Server 2022</i>, <i>SQL Server 2025</i>, or <i>Always-up-to-date</i>. The default for a new instance depends on how you create it: SQL Server 2025 in the portal, SQL Server 2022 with PowerShell, the CLI or older REST API versions. Version-aligned policies preserve database-format compatibility for corresponding SQL Server backup/restore and MI Link scenarios. Always-up-to-date receives the latest MI engine features but gives up some version-aligned restore and bidirectional failback paths. Check source/destination version and direction before choosing a policy.</li>
+<li>Creating or scaling an MI can take a long time; a "start/stop" feature lets you stop a GP instance to save compute cost.</li>
+</ul>
+
+<h3 id="d1-arc">Arc, Fabric, hybrid, deployment and patching</h3>
+<h4>SQL Server enabled by Azure Arc</h4>
+<p>Installs the Azure Connected Machine agent + the SQL extension on a server outside Azure (on-prem or another cloud). Use cases:</p>
+<ul>
+<li>One inventory of all SQL Servers in the Azure portal; Azure Policy, tags, RBAC.</li>
+<li><b>Microsoft Defender for SQL</b> on non-Azure servers; Microsoft Purview governance.</li>
+<li><b>Microsoft Entra ID authentication for SQL Server 2022</b> (requires Arc).</li>
+<li>Pay-as-you-go licensing billed through Azure; ESU (Extended Security Updates) for SQL Server 2012/2014.</li>
+<li>Best practices assessment, performance dashboards, automated backups and point-in-time restore, migration assessment to Azure SQL.</li>
+</ul>
+<p>Separately, <b>Azure Arc-enabled SQL Managed Instance</b> runs MI on your own Kubernetes (Arc data services) for evergreen PaaS-like SQL on-prem.</p>
+
+<h4>SQL database in Microsoft Fabric</h4>
+<ul>
+<li>SaaS OLTP database built on the Azure SQL Database engine, created inside a Fabric workspace in seconds.</li>
+<li>Data is <b>automatically replicated (mirrored) to OneLake</b> in Delta format, near real time, so Spark, Power BI and the SQL analytics endpoint can use it without ETL.</li>
+<li>Entra ID authentication only; autonomous (auto-scaling, auto-indexing, backups handled).</li>
+<li>Use cases: app developers already in Fabric; operational data + analytics in one place; AI apps (vector support); small-to-mid OLTP with low admin. Not for workloads needing full MI/VM features.</li>
+</ul>
+
+<h4>Automated deployment methods</h4>
+<table>
+<tr><th>Method</th><th>When to pick it</th></tr>
+<tr><td><b>Bicep</b> / ARM templates</td><td>Declarative, repeatable, idempotent; source-controlled IaC; CI/CD pipelines. Bicep compiles to ARM JSON.</td></tr>
+<tr><td>Azure CLI (<code>az sql ...</code>)</td><td>Scripts in bash/zsh; cross-platform; imperative.</td></tr>
+<tr><td>Azure PowerShell (<code>New-AzSqlDatabase</code> …)</td><td>Windows admins, Azure Automation runbooks.</td></tr>
+<tr><td>Terraform</td><td>Multi-cloud IaC (third party, but supported).</td></tr>
+<tr><td>Portal</td><td>One-offs. "Download template for automation" exports ARM.</td></tr>
+</table>
+
+<h4>Deploying SQL Server on Azure VMs and hybrid</h4>
+<ul>
+<li>Use an Azure Marketplace SQL Server image (license included = PAYG) or bring your own license (AHB with Software Assurance).</li>
+<li>The <b>SQL IaaS Agent extension</b> registers the VM as a "SQL virtual machine" resource: license management, portal storage config, automated backup, best practices assessment, Entra auth for SQL 2022. It is installed automatically on marketplace images.</li>
+<li>Hybrid: site-to-site VPN or ExpressRoute; AGs spanning on-prem and Azure (DR replica in Azure); MI link; Arc for management.</li>
+</ul>
+
+<h4>Patching (IaaS / hybrid)</h4>
+<ul>
+<li>PaaS (SQL DB, MI): Microsoft patches. Control <i>when</i> with a <b>maintenance window</b> (e.g., weekday 10 PM–6 AM or weekend) and get <b>advance notifications</b> via Azure Service Health.</li>
+<li>SQL on VMs: use <b>Azure Update Manager</b> (successor to the SQL IaaS extension's "Automated Patching") to schedule OS and SQL Server cumulative updates. In an AG, patch secondaries first, fail over, then patch the old primary (same rolling method you use on-prem).</li>
+<li>Arc-enabled SQL: Azure Update Manager also covers Arc machines; ESUs delivered through Arc.</li>
+</ul>
+
+<h3 id="d1-scale">Configure resources for scale and performance</h3>
+<h4>Azure SQL Database</h4>
+<ul>
+<li>Scale up/down by changing service objective (portal, <code>ALTER DATABASE ... MODIFY (SERVICE_OBJECTIVE = 'GP_Gen5_8')</code>, CLI). Online, but ends with a short connection drop; apps need <b>retry logic</b>.</li>
+<li>Scale out reads: read scale-out (BC/Premium/Hyperscale), named replicas (Hyperscale), geo-replicas.</li>
+<li>Elastic pools: set per-database min/max vCores (or eDTUs) to stop one tenant starving the rest.</li>
+<li>Hardware: standard-series (Gen5), premium-series, memory-optimized premium-series, DC-series (for SGX enclaves).</li>
+</ul>
+<h4>Managed Instance</h4>
+<ul>
+<li>Change vCores, storage, tier. Storage on GP is tied to file sizes (bigger files = more IOPS on classic GP); Next-gen GP lets you set IOPS directly.</li>
+<li>tempdb: configure number of files; MI also supports <code>max server memory</code> and other <code>sp_configure</code> options.</li>
+</ul>
+<h4>SQL Server on Azure VMs (heavily tested)</h4>
+<table>
+<tr><th>Area</th><th>Best practice</th></tr>
+<tr><td>VM size</td><td>Memory-optimized series with high memory-to-vCore ratio (e.g. Ebdsv5, Mbdsv3) and high uncached IOPS/throughput. Constrained-vCore sizes reduce per-core licensing.</td></tr>
+<tr><td>Disks</td><td>Premium SSD (or Premium SSD v2 / Ultra for log-heavy or latency-sensitive). Separate disks for data and log. Stripe multiple disks with Storage Spaces for more IOPS.</td></tr>
+<tr><td>Host caching</td><td>Data disks: <b>ReadOnly</b>. Log disk: <b>None</b>. OS disk: ReadWrite (default). Never ReadWrite for data/log.</td></tr>
+<tr><td>tempdb</td><td>On the <b>local ephemeral SSD (D:)</b> for most series; it is wiped on deallocate, so the SQL IaaS extension / a startup script recreates the folder.</td></tr>
+<tr><td>Format</td><td>64 KB NTFS allocation unit for data/log volumes.</td></tr>
+<tr><td>Instance settings</td><td>Lock pages in memory, instant file initialization, max server memory, MAXDOP, cost threshold for parallelism, multiple tempdb files, <b>page compression</b> where CPU allows.</td></tr>
+<tr><td>Networking</td><td>Accelerated networking on; VM and storage in the same region; proximity placement groups for latency-sensitive AGs.</td></tr>
+</table>
+<div class="you"><b>For you</b>
+The instance settings are your on-prem checklist. What's new: <i>disk caching per disk</i>, <i>uncached VM IOPS limits</i> (a VM size caps total disk throughput, so big disks on a small VM won't help), and tempdb on the ephemeral D: drive.</div>
+
+<h3 id="d1-part">Partitioning, compression, sharding</h3>
+<h4>Table partitioning</h4>
+<pre><code>CREATE PARTITION FUNCTION pfOrderDate (date)
+  AS RANGE RIGHT FOR VALUES ('2025-01-01','2026-01-01','2027-01-01');
+CREATE PARTITION SCHEME psOrderDate
+  AS PARTITION pfOrderDate ALL TO ([PRIMARY]);   -- SQL DB: PRIMARY only
+CREATE TABLE dbo.Orders (OrderId bigint, OrderDate date NOT NULL, ...)
+  ON psOrderDate(OrderDate);
+
+-- Sliding window
+ALTER PARTITION SCHEME psOrderDate NEXT USED [PRIMARY];
+ALTER PARTITION FUNCTION pfOrderDate() SPLIT RANGE ('2028-01-01');
+ALTER TABLE dbo.Orders SWITCH PARTITION 1 TO dbo.Orders_Archive;
+ALTER PARTITION FUNCTION pfOrderDate() MERGE RANGE ('2025-01-01');
+TRUNCATE TABLE dbo.Orders WITH (PARTITIONS (1));</code></pre>
+<ul>
+<li><b>RANGE RIGHT</b> = boundary value belongs to the partition on its right (best for dates). <b>RANGE LEFT</b> = boundary goes left.</li>
+<li>Indexes <b>aligned</b> with the table's partition scheme are required for <code>SWITCH</code>.</li>
+<li>Benefits: partition elimination, fast load/archive (switch is metadata-only), per-partition rebuild/compression. It does not by itself make every query faster.</li>
+<li>Check: <code>sys.partitions</code>, <code>$PARTITION.pfOrderDate(OrderDate)</code>.</li>
+</ul>
+<h4>Data compression</h4>
+<ul>
+<li><b>ROW</b>: fixed-length types stored as variable length; low CPU.</li>
+<li><b>PAGE</b>: row + prefix + dictionary; better ratio, more CPU. Good for read-mostly large tables.</li>
+<li><b>COLUMNSTORE</b> / <b>COLUMNSTORE_ARCHIVE</b>: analytics; archive for cold data.</li>
+<li>Estimate first: <code>EXEC sp_estimate_data_compression_savings 'dbo','Orders',NULL,NULL,'PAGE';</code></li>
+<li>Apply: <code>ALTER TABLE dbo.Orders REBUILD PARTITION = ALL WITH (DATA_COMPRESSION = PAGE);</code> or per partition.</li>
+<li>SQL Server 2022+ / Azure: <b>XML compression</b>.</li>
+</ul>
+<h4>Sharding</h4>
+<ul>
+<li>Spread data across many databases by a shard key (usually tenant ID).</li>
+<li><b>Elastic Database tools</b>: client library with a <b>shard map manager</b> (data-dependent routing), split-merge tool, <b>elastic query</b> (cross-database queries), elastic jobs for schema changes on all shards.</li>
+<li>Patterns: single-tenant per DB (strong isolation; elastic pool for cost), multi-tenant sharded.</li>
+<li>Before sharding, consider <b>Hyperscale</b>: one DB up to 128 TB with read replicas avoids app-level sharding.</li>
+</ul>
+
+<h3 id="d1-mig">Migration strategy</h3>
+<h4>Evaluate requirements</h4>
+<ul>
+<li>Feature compatibility (blockers: cross-DB queries for SQL DB; FILESTREAM for MI; Windows auth needs; CLR unsafe; etc.), size, allowed downtime, network bandwidth, target sizing.</li>
+<li>Tools: <b>Azure Migrate</b> (discovery, assessment, SKU recommendation at scale), <b>Arc-enabled SQL Server migration assessment</b>, Azure Database Migration Service. Older tools you may still see named: Data Migration Assistant (DMA, retired) and the Azure SQL migration extension for Azure Data Studio (ADS retired 2026). Treat them as "the assessment/migration tool" in older-style questions.</li>
+<li>Collect a performance baseline (CPU, memory, IOPS, log throughput) before choosing the SKU.</li>
+</ul>
+<h4>Online vs offline</h4>
+<table>
+<tr><th>Target</th><th>Offline options</th><th>Online (minimal downtime) options</th></tr>
+<tr><td>Azure SQL Database</td><td>DMS (offline), BACPAC export/import, BCP / ADF bulk copy</td><td><b>Transactional replication</b> (SQL DB as push subscriber), then cut over. (DMS to SQL DB is offline only.)</td></tr>
+<tr><td>Azure SQL MI</td><td>Native <code>RESTORE ... FROM URL</code> of a full backup; DMS offline</td><td><b>MI link</b> (distributed AG; near-zero downtime), <b>Log Replay Service (LRS)</b>, DMS online</td></tr>
+<tr><td>SQL Server on Azure VM</td><td>Backup/restore (to URL), detach/attach, Azure Migrate lift-and-shift of the whole VM</td><td><b>Add the Azure VM as an AG replica</b> then fail over, log shipping, DMS online</td></tr>
+</table>
+<h4>Log Replay Service (LRS) for MI</h4>
+<ul>
+<li>You upload full + diff + log backups to Azure Blob storage (taken <code>WITH CHECKSUM</code>); LRS restores them continuously on MI.</li>
+<li><b>Autocomplete mode</b>: you give the last backup file name; it completes automatically. <b>Continuous mode</b>: keeps applying new log backups until you call the cutover command.</li>
+<li>The database is not readable on MI until cutover. Max run time 30 days.</li>
+</ul>
+<h4>MI link</h4>
+<ul>
+<li>Uses a <b>distributed availability group</b> to replicate from SQL Server 2016+ (Enterprise/Developer/Standard per version support) to MI in near real time.</li>
+<li>Uses: online migration (fail over to MI), read-scale offload to MI, and DR (MI as DR for SQL Server 2022, with failback to SQL Server 2022).</li>
+</ul>
+<h4>Between Azure SQL services</h4>
+<ul>
+<li>SQL DB → SQL DB: database copy (<code>CREATE DATABASE db2 AS COPY OF server1.db1</code>), geo-replication then failover, BACPAC.</li>
+<li>DTU ↔ vCore, tier changes: just scale (online). To Hyperscale: in-place conversion.</li>
+<li>Between servers/subscriptions: database copy to another server; move resource to another resource group/subscription (DB moves with its logical server).</li>
+<li><b>MI database copy and move</b>: online copy or move of a database between managed instances (uses AG technology). Copy leaves the source; move drops the source after you complete it. You can cut over when ready.</li>
+</ul>
+<h4>Troubleshoot a migration</h4>
+<ul>
+<li>Check DMS activity status/errors; LRS status via <code>Get-AzSqlInstanceDatabaseLogReplay</code> / <code>az sql midb log-replay show</code>.</li>
+<li>Common causes: missing <code>CHECKSUM</code> on backups, wrong SAS permissions (need Read + List), backup files from multiple DBs in one folder (LRS needs one folder per DB), firewall/NSG blocking, unsupported features, orphaned users (SQL logins don't move: use <code>ALTER USER ... WITH LOGIN</code> or switch to contained/Entra users), collation mismatch, compatibility level.</li>
+<li>After migration: update statistics, keep the old compatibility level first, turn on Query Store, compare with baseline, then raise the compatibility level.</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="d2">Domain 2 · Implement a secure environment <span class="weight">20–25%</span></h2>
+<div class="obj"><b>Official objectives</b>
+<ul>
+<li><b>Authentication and authorization:</b> Entra ID auth for SQL DB, MI and SQL Server; auth for SQL on VMs and MI; security principals; users from Entra identities; permissions with graphical tools; least privilege; troubleshoot; manage with T-SQL.</li>
+<li><b>Data at rest and in transit:</b> TDE; object-level encryption; server- and database-level firewall rules; Always Encrypted; Always Encrypted with secure enclaves; private links and service endpoints.</li>
+<li><b>Compliance controls:</b> data classification; server and database audits; change data tracking; dynamic data masking; ledger; row-level security.</li>
+</ul></div>
+
+<h3 id="d2-auth">Authentication &amp; authorization</h3>
+<h4>Microsoft Entra ID (formerly Azure AD)</h4>
+<ul>
+<li>Set an <b>Entra admin</b> on the logical server or MI (a user or, better, a <b>group</b>). Only an Entra principal can create other Entra principals.</li>
+<li><b>Microsoft Entra-only authentication</b>: turns off SQL auth on the server/MI (also enforceable with Azure Policy).</li>
+<li>Supports users, groups, service principals (apps) and <b>managed identities</b> (system- or user-assigned). Apps in Azure should use managed identity: no passwords in connection strings.</li>
+<li>MFA via "Active Directory Interactive" / "Microsoft Entra MFA" in SSMS.</li>
+<li>SQL Server 2022 (VM or on-prem): Entra auth requires <b>Azure Arc</b> (on-prem) or the SQL IaaS extension (VM) plus an app registration/certificate.</li>
+<li>MI also supports <b>Windows Authentication for Entra principals</b> (Kerberos) for legacy apps.</li>
+</ul>
+<pre><code>-- Contained database user from Entra (SQL DB: run in the user database)
+CREATE USER [dba-team@contoso.com] FROM EXTERNAL PROVIDER;
+CREATE USER [app-managed-identity-name] FROM EXTERNAL PROVIDER;
+ALTER ROLE db_datareader ADD MEMBER [app-managed-identity-name];
+
+-- Server-level Entra login (MI, and SQL DB in master)
+CREATE LOGIN [dba-team] FROM EXTERNAL PROVIDER;
+CREATE USER [dba-team] FROM LOGIN [dba-team];
+
+-- Contained SQL user (no login in master; good for geo-replication/failover)
+CREATE USER app_user WITH PASSWORD = 'Strong!Passw0rd';</code></pre>
+
+<h4>Principals and roles in Azure SQL Database</h4>
+<ul>
+<li>The <b>server admin</b> (SQL) and the <b>Entra admin</b> are mapped to <code>dbo</code> in every database. There is no sysadmin.</li>
+<li>Server-level roles in master: <code>##MS_DatabaseManager##</code>, <code>##MS_LoginManager##</code>, <code>##MS_ServerStateReader##</code>, <code>##MS_DefinitionReader##</code>, etc. Legacy master roles: <code>dbmanager</code>, <code>loginmanager</code>.</li>
+<li>Database roles are the same as on-prem: <code>db_owner</code>, <code>db_datareader</code>, <code>db_datawriter</code>, <code>db_ddladmin</code>, …; create custom roles for least privilege.</li>
+<li>Monitoring permission: <code>VIEW DATABASE STATE</code> (SQL DB), <code>VIEW SERVER STATE</code> (MI/VM). SQL Server 2022+/Azure add finer permissions like <code>VIEW SERVER PERFORMANCE STATE</code>.</li>
+<li><b>Contained users</b> are portable with the database: the best choice when databases move or fail over (geo-replication).</li>
+</ul>
+<h4 id="d2-gui">Configure permissions in SSMS (GUI objective)</h4>
+<ol>
+<li>Connect to the correct SQL Server / MI instance and expand <b>Databases → target database → Security → Users</b>. For a SQL Server or MI login-based principal, confirm the login exists under <b>Security → Logins</b> and map it to the database user. For Azure SQL Database, create a contained or Entra-backed database user using the supported authentication path.</li>
+<li>To create a database user, right-click <b>Users → New User</b>, select the authentication type, enter the principal, and assign only the required database role membership on the <b>Membership</b> page.</li>
+<li>For an object-specific permission, open the user or role's <b>Properties → Securables → Search</b>, select the object or schema, then set <b>Grant</b>, <b>Grant With</b>, or <b>Deny</b> for the exact permission (for example, <code>SELECT</code>).</li>
+<li>Prefer a custom database role for repeatable least-privilege access. Add users to the role and grant permissions to the role rather than granting broad permissions to each user.</li>
+<li>Validate with <b>Effective Permissions</b> where available, and test with a representative account. An explicit <code>DENY</code> normally overrides a <code>GRANT</code> inherited through another role, subject to documented exceptions such as ownership and sysadmin-equivalent contexts.</li>
+</ol>
+<div class="trap"><b>Exam trap</b>
+<code>db_datareader</code> grants read access across all user tables and views in the database; it is not least privilege if the requirement is to read one table only. Grant <code>SELECT</code> on the required object or schema through a custom role.</div>
+
+<h4>Azure RBAC vs SQL permissions</h4>
+<table>
+<tr><th>Azure RBAC (control plane)</th><th>SQL permissions (data plane)</th></tr>
+<tr><td>Who can create/scale/delete servers and DBs, set firewall rules, configure auditing. Built-in roles: <b>SQL DB Contributor</b> (manage DBs, not security), <b>SQL Server Contributor</b>, <b>SQL Security Manager</b> (auditing, TDE, firewall, threat detection), <b>SQL Managed Instance Contributor</b>.</td><td>Who can read/write data, run DDL, view DMVs. Managed with GRANT/DENY/REVOKE and roles.</td></tr>
+</table>
+<div class="trap"><b>Exam trap</b>
+Azure RBAC roles do <b>not</b> give access to data inside the database. Someone with Owner on the subscription can't query the DB unless they are a SQL admin or a DB user.</div>
+<h4>Troubleshooting auth</h4>
+<ul>
+<li>Error 18456: check the state in the error log (VM/MI) or the auditing logs; wrong DB in connection string (contained users must connect to their DB, not master).</li>
+<li>Error 40615 = blocked by firewall (client IP shown in the message). 40532 = cannot open server (wrong login@server format for older tools).</li>
+<li>Orphaned users after restore/migration: <code>ALTER USER u WITH LOGIN = l</code>, or use contained users. For geo-replicated SQL logins, create the login on the secondary <b>with the same SID</b>.</li>
+<li>Entra: "Principal could not be resolved" = the server's identity lacks Directory Readers / Microsoft Graph permissions, or the name is wrong.</li>
+</ul>
+
+<h3 id="d2-net">Network security</h3>
+<table>
+<tr><th>Control</th><th>Scope</th><th>How</th></tr>
+<tr><td><b>Server-level IP firewall</b></td><td>All DBs on the logical server</td><td>Portal/CLI, or <code>sp_set_firewall_rule</code> in <b>master</b></td></tr>
+<tr><td><b>Database-level IP firewall</b></td><td>One DB; <b>travels with the DB</b> (geo-replication, copy)</td><td><b>T-SQL only</b>: <code>sp_set_database_firewall_rule</code> in the user DB</td></tr>
+<tr><td>"Allow Azure services and resources to access this server"</td><td>Any Azure IP, including other customers' subscriptions</td><td>A 0.0.0.0 rule. Avoid in secure designs.</td></tr>
+<tr><td><b>VNet service endpoint + VNet rule</b></td><td>Traffic from a subnet goes over the Azure backbone; server still has a public endpoint</td><td>Enable <code>Microsoft.Sql</code> endpoint on the subnet; add a virtual network rule</td></tr>
+<tr><td><b>Private endpoint (Private Link)</b></td><td>Server gets a <b>private IP in your VNet</b>; reachable from peered VNets and on-prem (VPN/ExpressRoute); protects against data exfiltration</td><td>Create private endpoint + private DNS zone <code>privatelink.database.windows.net</code>; then set <b>Public network access = Disabled</b></td></tr>
+<tr><td>Minimum TLS version</td><td>Server / client connection</td><td>TLS 1.2 remains broadly compatible. TLS 1.3 is supported when TDS 8.0 (<code>Encrypt=Strict</code>) is used: SQL Server 2022+ on Windows, SQL Server 2025+ on Linux, Azure SQL Database and MI. SQL Server 2019 and earlier do not support TLS 1.3; do not disable TLS 1.2 because SQL Server satellite services still require it.</td></tr>
+<tr><td>Connection policy</td><td>Server</td><td><b>Redirect</b> (client connects directly to the node, ports 11000–11999, lower latency), <b>Proxy</b> (all through gateway on 1433), <b>Default</b> (Redirect inside Azure, Proxy outside)</td></tr>
+</table>
+<p>Evaluation order: DB-level IP rules are checked first, then server-level rules. If either allows the IP, the connection passes the firewall.</p>
+<div class="trap"><b>Exam trap</b>
+"On-premises clients must reach the database over ExpressRoute/VPN with no public exposure" → <b>private endpoint</b>, not a service endpoint (service endpoints only work for Azure VNet subnets). MI is already in your VNet, so for MI the question is NSGs and the optional public endpoint (port 3342).</div>
+
+<h3 id="d2-enc">Encryption</h3>
+<h4>TDE (Transparent Data Encryption)</h4>
+<ul>
+<li>Encrypts data and log files and backups at rest. <b>On by default</b> for new SQL DB and MI databases.</li>
+<li><b>Service-managed key</b> (default) or <b>customer-managed key (CMK, "BYOK")</b> in Azure Key Vault or Managed HSM. CMK requires Key Vault <b>soft-delete and purge protection</b>, and the server's managed identity needs <b>Get, wrapKey, unwrapKey</b> (or the Key Vault Crypto Service Encryption User role).</li>
+<li>If the CMK becomes inaccessible, the database becomes inaccessible after a grace period. Key rotation can be automatic.</li>
+<li>MI: a <code>COPY_ONLY</code> backup of a database with service-managed TDE is <b>not allowed</b> (you can't get the key). Use CMK or turn TDE off to take a portable backup.</li>
+<li>On a VM / on-prem (you know this): DMK in master → certificate → DEK in DB → <code>SET ENCRYPTION ON</code>. <b>Back up the certificate and private key</b>, or backups can't be restored elsewhere. EKM with Azure Key Vault via the SQL Server Connector.</li>
+</ul>
+<pre><code>USE master;
+CREATE MASTER KEY ENCRYPTION BY PASSWORD = '...';
+CREATE CERTIFICATE TdeCert WITH SUBJECT = 'TDE';
+BACKUP CERTIFICATE TdeCert TO FILE = 'C:\keys\TdeCert.cer'
+  WITH PRIVATE KEY (FILE = 'C:\keys\TdeCert.pvk', ENCRYPTION BY PASSWORD = '...');
+USE Sales;
+CREATE DATABASE ENCRYPTION KEY WITH ALGORITHM = AES_256 ENCRYPTION BY SERVER CERTIFICATE TdeCert;
+ALTER DATABASE Sales SET ENCRYPTION ON;
+SELECT db_name(database_id), encryption_state FROM sys.dm_database_encryption_keys; -- 3 = encrypted</code></pre>
+
+<h4>Object-level (cell-level) encryption</h4>
+<ul>
+<li>Symmetric keys protected by certificates/asymmetric keys; <code>OPEN SYMMETRIC KEY</code>, <code>ENCRYPTBYKEY</code>, <code>DECRYPTBYKEY</code>; or <code>ENCRYPTBYPASSPHRASE</code>.</li>
+<li>Column must be <code>varbinary</code>; requires code changes. Admins with key access can read data.</li>
+<li>Also: <b>module signing</b> (sign a procedure with a certificate to grant it permissions without granting the user).</li>
+</ul>
+
+<h4>Always Encrypted</h4>
+<ul>
+<li>Data is encrypted <b>in the client driver</b>; the engine never sees plaintext or keys. Protects from DBAs, cloud operators, and memory dumps.</li>
+<li>Keys: <b>Column Master Key (CMK)</b> stored outside the DB (Azure Key Vault, Windows cert store, HSM) protects the <b>Column Encryption Key (CEK)</b>, whose encrypted value is stored in the DB.</li>
+<li><b>Deterministic</b>: same plaintext → same ciphertext; allows equality lookups, joins, GROUP BY, indexing. Needs a <b>BIN2</b> collation on character columns. Weaker for low-cardinality values.</li>
+<li><b>Randomized</b>: more secure; no searching/indexing (unless using enclaves).</li>
+<li>Client: connection string <code>Column Encryption Setting=Enabled</code>; parameterized queries required.</li>
+<li>Encrypt existing columns with the SSMS wizard or PowerShell (data moves through the client tool, can be slow, offline for the table).</li>
+</ul>
+<h4>Always Encrypted with secure enclaves</h4>
+<ul>
+<li>An enclave is a protected memory region inside the engine where data can be decrypted for computation.</li>
+<li>Adds <b>pattern matching (LIKE), range comparisons, sorting</b> and indexing on <i>randomized</i> columns, plus <b>in-place encryption</b> (no round trip through the client).</li>
+<li>Azure SQL DB: <b>VBS enclaves</b> (any hardware; no attestation) or <b>Intel SGX enclaves</b> (DC-series hardware; attestation with Microsoft Azure Attestation). SQL Server 2019+: VBS with Host Guardian Service attestation.</li>
+<li>Keys must be <b>enclave-enabled</b>; connection string adds the attestation protocol / URL.</li>
+</ul>
+<table>
+<tr><th>Requirement</th><th>Use</th></tr>
+<tr><td>Encrypt everything at rest, no app changes</td><td>TDE</td></tr>
+<tr><td>DBAs/cloud operators must never see SSNs</td><td>Always Encrypted</td></tr>
+<tr><td>… and app must search with LIKE or ranges on the encrypted column</td><td>Always Encrypted with secure enclaves</td></tr>
+<tr><td>Hide values from some users at query time, data stays in clear</td><td>Dynamic data masking (not encryption!)</td></tr>
+<tr><td>Data in transit</td><td>TLS (enforced; set minimum TLS version)</td></tr>
+</table>
+
+<h3 id="d2-comp">Compliance controls</h3>
+<h4>Data discovery &amp; classification</h4>
+<pre><code>ADD SENSITIVITY CLASSIFICATION TO dbo.Customers.Email
+  WITH (LABEL = 'Confidential', INFORMATION_TYPE = 'Contact Info', RANK = MEDIUM);
+SELECT * FROM sys.sensitivity_classifications;</code></pre>
+<ul>
+<li>Portal recommendations, labels and information types; integrates with <b>Microsoft Purview</b> policies.</li>
+<li>Audit logs record <code>data_sensitivity_information</code> for queries that return classified columns.</li>
+</ul>
+<h4>Auditing</h4>
+<ul>
+<li>SQL DB: enable at <b>server level</b> (applies to all DBs, current and future) and/or database level. Destinations: <b>Storage account</b>, <b>Log Analytics</b>, <b>Event Hubs</b>. Default action groups: successful/failed logins + batch completed.</li>
+<li>If both server and DB audits are on, both write (duplicate records). Normally use server-level only.</li>
+<li>Read audit files: <code>SELECT * FROM sys.fn_get_audit_file('https://.../sqldbauditlogs/...', default, default);</code></li>
+<li>MI: classic SQL Server Audit syntax with <code>TO URL</code> or <code>TO EXTERNAL_MONITOR</code> (Log Analytics/Event Hubs via diagnostic settings).</li>
+<li>Microsoft support operations auditing (SQL DB/MI) logs actions Microsoft engineers take.</li>
+<li>Immutable storage (WORM) on the storage account for tamper-proof audit logs.</li>
+</ul>
+<h4>Change tracking vs Change Data Capture</h4>
+<table>
+<tr><th></th><th>Change Tracking (CT)</th><th>Change Data Capture (CDC)</th></tr>
+<tr><td>Records</td><td>That a row changed (PK + operation), not the old values</td><td>Full before/after values from the log, in change tables</td></tr>
+<tr><td>Use</td><td>Sync / "what changed since version N"</td><td>ETL, auditing data history</td></tr>
+<tr><td>Enable</td><td><code>ALTER DATABASE db SET CHANGE_TRACKING = ON (CHANGE_RETENTION = 2 DAYS, AUTO_CLEANUP = ON);</code> + per table</td><td><code>EXEC sys.sp_cdc_enable_db;</code> + <code>sys.sp_cdc_enable_table</code></td></tr>
+<tr><td>Azure SQL DB</td><td>Yes</td><td>Yes, uses an internal scheduler (no Agent); DTU needs S3 or higher</td></tr>
+</table>
+<h4>Dynamic data masking</h4>
+<pre><code>ALTER TABLE dbo.Customers ALTER COLUMN Email ADD MASKED WITH (FUNCTION = 'email()');
+ALTER TABLE dbo.Customers ALTER COLUMN Phone ADD MASKED WITH (FUNCTION = 'partial(0,"XXX-XXX-",4)');
+ALTER TABLE dbo.Customers ALTER COLUMN Salary ADD MASKED WITH (FUNCTION = 'random(1,100)');
+ALTER TABLE dbo.Customers ALTER COLUMN Notes ADD MASKED WITH (FUNCTION = 'default()');
+GRANT UNMASK TO SupportLead;                       -- whole DB
+GRANT UNMASK ON dbo.Customers(Email) TO Support;   -- granular (2022 / Azure)</code></pre>
+<ul>
+<li>Masks <b>query results only</b>; data is stored in clear. Users with ad-hoc query access can infer values (<code>WHERE Salary &gt; 50000</code>). Not a security boundary.</li>
+<li>Admins and <code>db_owner</code> see unmasked data.</li>
+</ul>
+<h4>Ledger</h4>
+<ul>
+<li>Tamper-evidence: each transaction is hashed into a blockchain-style chain; <b>database digests</b> are stored outside the DB (Azure immutable blob storage or Azure Confidential Ledger), automatically or manually.</li>
+<li><b>Updatable ledger tables</b>: allow UPDATE/DELETE; keep history in a history table. <b>Append-only ledger tables</b>: INSERT only (logs, audit trails).</li>
+<li><b>Ledger database</b>: every table is a ledger table; chosen only at creation; can't be turned off. A table can't be converted to/from ledger after creation.</li>
+<li>Verify: <code>EXEC sys.sp_verify_database_ledger_from_digest_storage;</code></li>
+</ul>
+<pre><code>CREATE TABLE dbo.Payments (...) WITH (SYSTEM_VERSIONING = ON, LEDGER = ON);
+CREATE TABLE dbo.AccessLog (...) WITH (LEDGER = ON (APPEND_ONLY = ON));</code></pre>
+<h4>Row-level security</h4>
+<pre><code>CREATE SCHEMA sec;
+GO
+CREATE FUNCTION sec.fn_tenant(@TenantId int)
+RETURNS TABLE WITH SCHEMABINDING AS
+RETURN SELECT 1 AS ok WHERE @TenantId = CAST(SESSION_CONTEXT(N'TenantId') AS int)
+                          OR IS_MEMBER('db_owner') = 1;
+GO
+CREATE SECURITY POLICY sec.TenantPolicy
+  ADD FILTER PREDICATE sec.fn_tenant(TenantId) ON dbo.Orders,
+  ADD BLOCK  PREDICATE sec.fn_tenant(TenantId) ON dbo.Orders AFTER INSERT
+  WITH (STATE = ON);</code></pre>
+<ul>
+<li><b>Filter predicate</b>: silently hides rows on SELECT/UPDATE/DELETE. <b>Block predicate</b>: prevents writes that violate the rule (AFTER INSERT, AFTER UPDATE, BEFORE UPDATE, BEFORE DELETE).</li>
+<li>Predicate = inline table-valued function, <code>SCHEMABINDING</code>. Use <code>SESSION_CONTEXT</code> (set by the app via <code>sp_set_session_context</code>) for middle-tier apps with one login.</li>
+</ul>
+<h4>Microsoft Defender for SQL</h4>
+<ul><li>Vulnerability assessment (scans config, gives a baseline) + Advanced Threat Protection (SQL injection, anomalous logins, brute force). Paid per server. Covers SQL DB, MI, SQL VMs, and Arc-enabled SQL.</li></ul>
+
+<!-- ================================================================ -->
+<h2 id="d3">Domain 3 · Monitor, configure, and optimize database resources <span class="weight">20–25%</span></h2>
+<div class="obj"><b>Official objectives</b>
+<ul>
+<li><b>Monitor resource activity and performance:</b> operational baseline; sources for metrics; interpret metrics; configure and monitor activity; database watcher; Extended Events.</li>
+<li><b>Monitor and optimize query performance:</b> configure/monitor Query Store; session blocking; DMVs; index changes; query construct changes; execution plans; Intelligent Insights.</li>
+<li><b>Configure for optimal performance:</b> index maintenance; statistics maintenance; integrity checks; automatic tuning; server settings; Resource Governor; database-scoped configuration; compute/storage scaling; IQP use cases.</li>
+</ul></div>
+
+<h3 id="d3-mon">Monitoring sources</h3>
+<table>
+<tr><th>Source</th><th>What / where</th></tr>
+<tr><td><code>sys.dm_db_resource_stats</code></td><td>SQL DB/MI(per DB): CPU, data IO, log write, memory, workers, sessions % of limit; <b>every 15 seconds, last ~1 hour</b>. Run in the user DB.</td></tr>
+<tr><td><code>sys.resource_stats</code></td><td>SQL DB, in <b>master</b>: <b>5-minute</b> averages for <b>14 days</b>. Use for baselines and right-sizing.</td></tr>
+<tr><td><code>sys.server_resource_stats</code></td><td>MI: instance-level CPU/storage history.</td></tr>
+<tr><td><code>sys.dm_os_wait_stats</code> / <code>sys.dm_db_wait_stats</code></td><td>Instance waits (VM/MI) / database waits (SQL DB).</td></tr>
+<tr><td><code>sys.dm_exec_requests</code>, <code>_sessions</code>, <code>_query_stats</code>, <code>sys.dm_io_virtual_file_stats</code></td><td>Same as on-prem.</td></tr>
+<tr><td><b>Azure Monitor metrics</b></td><td>Platform metrics (CPU %, DTU %, data IO %, log IO %, storage %, sessions, deadlocks, workers %). 1-minute grain, 93 days. Free. Alerts can use them.</td></tr>
+<tr><td><b>Diagnostic settings</b></td><td>Stream resource logs (SQLInsights, AutomaticTuning, QueryStoreRuntimeStatistics, QueryStoreWaitStatistics, Errors, DatabaseWaitStatistics, Timeouts, Blocks, Deadlocks) and metrics to Log Analytics / Storage / Event Hubs. Query with KQL.</td></tr>
+<tr><td><b>Database watcher</b></td><td>Managed monitoring for SQL DB, elastic pools and MI: collects DMV-based data with no agent into an <b>Azure Data Explorer cluster</b> or <b>Fabric Real-Time Intelligence (eventhouse)</b>; built-in dashboards; KQL. Uses a managed identity that needs <code>VIEW SERVER/DATABASE PERFORMANCE STATE</code>-type access. Replacement for the retired SQL Insights / Azure SQL Analytics.</td></tr>
+<tr><td><b>Intelligent Insights</b></td><td>AI-based detection of performance degradation (e.g., "increased wait", "plan regression", "tempdb contention", "pricing tier downgrade"). Output: the <b>SQLInsights</b> log via diagnostic settings.</td></tr>
+<tr><td>Query Performance Insight</td><td>Portal view of Query Store's top CPU/duration queries (SQL DB).</td></tr>
+<tr><td>VMs</td><td>Perfmon counters, DMVs, SQL best practices assessment (via SQL IaaS extension), Azure Monitor VM insights.</td></tr>
+</table>
+<h4>Operational baseline</h4>
+<ul>
+<li>Capture normal CPU, IO, log, memory, waits, top queries, over business cycles (day/week/month-end). Use <code>sys.resource_stats</code>, Query Store, Azure Monitor, database watcher.</li>
+<li>Compare after changes (migration, compat level upgrade, scaling). Alert on deviation.</li>
+</ul>
+<h4>Interpreting metrics</h4>
+<ul>
+<li>CPU near 100% + high <code>SOS_SCHEDULER_YIELD</code>/<code>CXPACKET</code> → CPU-bound: tune queries or scale up.</li>
+<li>Log IO % near 100 (<code>LOG_RATE_GOVERNOR</code>, <code>WRITELOG</code>) → log throughput limit of the tier: batch writes, or move to a higher tier/BC/Hyperscale.</li>
+<li>Data IO near 100 (<code>PAGEIOLATCH_*</code>) → missing indexes, scans; more memory; higher tier.</li>
+<li>Workers % near 100 → too many concurrent requests or blocking; error 10928 = worker/session limit reached.</li>
+<li>Serverless: "app CPU billed" and pause/resume events.</li>
+</ul>
+<h4>Extended Events in Azure</h4>
+<pre><code>-- SQL DB: database-scoped session; file target must be Azure Blob storage
+CREATE DATABASE SCOPED CREDENTIAL [https://acct.blob.core.windows.net/xe]
+  WITH IDENTITY = 'SHARED ACCESS SIGNATURE', SECRET = 'sv=...';
+CREATE EVENT SESSION LongQueries ON DATABASE
+  ADD EVENT sqlserver.sql_statement_completed (WHERE duration &gt; 5000000)
+  ADD TARGET package0.event_file (SET filename = 'https://acct.blob.core.windows.net/xe/long.xel');
+ALTER EVENT SESSION LongQueries ON DATABASE STATE = START;</code></pre>
+<ul>
+<li>SQL DB: <code>ON DATABASE</code>; targets <code>ring_buffer</code>, <code>event_file</code> (blob), <code>event_counter</code>. MI/VM: <code>ON SERVER</code> as on-prem.</li>
+<li>Deadlocks in SQL DB: query the built-in deadlock capture or the <code>Deadlocks</code> diagnostic log; create an XE session for <code>xml_deadlock_report</code>.</li>
+</ul>
+
+<h3 id="d3-qs">Query Store &amp; execution plans</h3>
+<ul>
+<li>On by default in SQL DB, MI, and new databases on SQL Server 2022+. (2016–2019: you turn it on.)</li>
+<li>Read-only replicas (SQL Server 2022+/BC read scale-out): Query Store for secondary replicas can capture read workloads.</li>
+</ul>
+<pre><code>ALTER DATABASE Sales SET QUERY_STORE = ON (
+  OPERATION_MODE = READ_WRITE,
+  QUERY_CAPTURE_MODE = AUTO,            -- ALL | AUTO | NONE | CUSTOM
+  MAX_STORAGE_SIZE_MB = 2048,
+  CLEANUP_POLICY = (STALE_QUERY_THRESHOLD_DAYS = 30),
+  SIZE_BASED_CLEANUP_MODE = AUTO,
+  DATA_FLUSH_INTERVAL_SECONDS = 900,
+  INTERVAL_LENGTH_MINUTES = 60,
+  WAIT_STATS_CAPTURE_MODE = ON);
+SELECT actual_state_desc, readonly_reason FROM sys.database_query_store_options;</code></pre>
+<ul>
+<li>If storage fills, it switches to <b>READ_ONLY</b> (<code>readonly_reason = 65536</code>). Fix: raise <code>MAX_STORAGE_SIZE_MB</code>, enable size-based cleanup, or clear old data.</li>
+<li>Built-in reports (SSMS): <b>Regressed Queries</b>, <b>Overall Resource Consumption</b>, <b>Top Resource Consuming Queries</b>, <b>Queries With Forced Plans</b>, <b>Queries With High Variation</b> (parameter sniffing!), <b>Query Wait Statistics</b>, <b>Tracked Queries</b>.</li>
+<li>Catalog views: <code>sys.query_store_query</code>, <code>_query_text</code>, <code>_plan</code>, <code>_runtime_stats</code>, <code>_wait_stats</code>.</li>
+<li>Force a plan: <code>EXEC sp_query_store_force_plan @query_id = 42, @plan_id = 7;</code> (<code>sp_query_store_unforce_plan</code> to undo).</li>
+<li><b>Query Store hints</b> (no code change): <code>EXEC sys.sp_query_store_set_hints @query_id = 42, @query_hints = N'OPTION (RECOMPILE)';</code> Also <code>MAXDOP</code>, <code>USE HINT(...)</code>, compat level hint.</li>
+</ul>
+<h4>Execution plans</h4>
+<ul>
+<li>Estimated vs actual plans; Live Query Statistics; <code>sys.dm_exec_query_plan</code>, <code>sys.dm_exec_query_plan_stats</code> (last actual plan, needs <code>LAST_QUERY_PLAN_STATS</code> scoped config).</li>
+<li>Look for: scans where seeks expected, <b>key lookups</b> (→ covering index with INCLUDE), estimate vs actual row gaps (stale stats, parameter sniffing), <b>implicit conversions</b> (warning icon; column/parameter type mismatch, e.g. varchar column compared to nvarchar parameter), spills to tempdb (memory grant), expensive sorts, missing index hints.</li>
+</ul>
+<h4>Query construct changes</h4>
+<ul>
+<li>Make predicates <b>SARGable</b>: no functions on columns (<code>WHERE YEAR(OrderDate)=2026</code> → range), no leading wildcards, matching data types.</li>
+<li>Avoid <code>SELECT *</code>, scalar UDFs in big queries (or rely on inlining), cursors / RBAR → set-based.</li>
+<li>Parameter sniffing fixes: <code>OPTION(RECOMPILE)</code>, <code>OPTIMIZE FOR</code>, PSP optimization (compat 160), Query Store hints/forcing.</li>
+<li>Use proper transactions: short, consistent access order (deadlocks).</li>
+</ul>
+
+<h3 id="d3-block">Blocking &amp; DMVs</h3>
+<ul>
+<li>Azure SQL Database has <b>READ_COMMITTED_SNAPSHOT ON by default</b>: readers don't block writers. Writers still block writers. (MI and SQL Server: off by default.)</li>
+<li>Find the head blocker:</li>
+</ul>
+<pre><code>SELECT r.session_id, r.blocking_session_id, r.wait_type, r.wait_time, r.status,
+       t.text, s.login_name, s.host_name
+FROM sys.dm_exec_requests r
+JOIN sys.dm_exec_sessions s ON s.session_id = r.session_id
+CROSS APPLY sys.dm_exec_sql_text(r.sql_handle) t
+WHERE r.blocking_session_id &lt;&gt; 0;
+-- Also: sys.dm_tran_locks, sys.dm_os_waiting_tasks, sys.dm_exec_input_buffer(spid, NULL)</code></pre>
+<ul>
+<li>Resolve: KILL the head blocker (after checking), fix long transactions, add indexes so updates touch fewer rows, use RCSI/snapshot isolation, lower lock escalation, set <code>LOCK_TIMEOUT</code>.</li>
+<li>Useful DMVs to know by name: <code>sys.dm_db_missing_index_details</code>/<code>_groups</code>/<code>_group_stats</code>, <code>sys.dm_db_index_usage_stats</code>, <code>sys.dm_db_index_physical_stats</code>, <code>sys.dm_db_index_operational_stats</code>, <code>sys.dm_exec_query_stats</code>, <code>sys.dm_exec_cached_plans</code>, <code>sys.dm_db_stats_properties</code>, <code>sys.dm_tran_active_transactions</code>, <code>sys.dm_os_performance_counters</code>, <code>sys.dm_db_log_space_usage</code>, <code>sys.dm_user_db_resource_governance</code> (SQL DB limits).</li>
+</ul>
+<h4>Index changes</h4>
+<ul>
+<li>Missing index DMVs and plan hints: review, don't blindly create (overlapping indexes hurt writes).</li>
+<li>Unused indexes: high <code>user_updates</code>, zero seeks/scans in <code>sys.dm_db_index_usage_stats</code> (note: reset on restart/failover).</li>
+<li>Covering index with <code>INCLUDE</code> to remove key lookups. Filtered indexes for selective subsets. Columnstore for analytics (nonclustered columnstore for real-time operational analytics).</li>
+</ul>
+
+<h3 id="d3-maint">Maintenance &amp; tuning</h3>
+<h4>Index maintenance</h4>
+<ul>
+<li>Check fragmentation with <code>sys.dm_db_index_physical_stats(DB_ID(), NULL, NULL, NULL, 'LIMITED')</code>.</li>
+<li>Classic thresholds: <b>REORGANIZE at 5–30%</b>, <b>REBUILD above 30%</b>, ignore small indexes (&lt; ~1,000 pages). Microsoft now says to base it on measured benefit; but exam answers still use these.</li>
+<li><code>ALTER INDEX ... REBUILD WITH (ONLINE = ON, RESUMABLE = ON, MAX_DURATION = 60)</code>: resumable rebuild can pause/resume (useful against failovers and maintenance windows). Database-scoped config <code>ELEVATE_ONLINE</code> / <code>ELEVATE_RESUMABLE</code> forces it.</li>
+<li>Rebuild updates statistics with fullscan; reorganize doesn't.</li>
+<li>Scheduling: Agent (MI/VM; e.g., Ola Hallengren scripts), <b>elastic jobs</b> or Azure Automation (SQL DB).</li>
+</ul>
+<h4>Statistics maintenance</h4>
+<ul>
+<li><code>AUTO_CREATE_STATISTICS</code>, <code>AUTO_UPDATE_STATISTICS</code>, <code>AUTO_UPDATE_STATISTICS_ASYNC</code>; dynamic threshold (compat 130+).</li>
+<li><code>UPDATE STATISTICS dbo.Orders WITH FULLSCAN;</code> / <code>sp_updatestats</code>; <code>PERSIST_SAMPLE_PERCENT</code>; check <code>sys.dm_db_stats_properties</code> (modification_counter, last_updated).</li>
+</ul>
+<h4>Integrity checks</h4>
+<ul>
+<li><code>DBCC CHECKDB (Sales) WITH NO_INFOMSGS, ALL_ERRORMSGS;</code> Use <code>PHYSICAL_ONLY</code> for big DBs often, full checks less often; run on a restored copy or readable secondary to offload.</li>
+<li>SQL DB/MI: Microsoft runs corruption detection (page checksums, automatic page repair from replicas in BC, backup verification), but you can still run CHECKDB. Use elastic jobs/Agent to schedule.</li>
+</ul>
+<h4>Automatic tuning</h4>
+<table>
+<tr><th>Option</th><th>SQL DB</th><th>MI / SQL Server 2017+</th><th>Default</th></tr>
+<tr><td><b>FORCE_LAST_GOOD_PLAN</b></td><td>Yes</td><td>Yes</td><td><b>On</b> (SQL DB/MI; SQL Server 2022+ new DBs off unless set)</td></tr>
+<tr><td><b>CREATE_INDEX</b></td><td>Yes</td><td>No</td><td>Off</td></tr>
+<tr><td><b>DROP_INDEX</b></td><td>Yes</td><td>No</td><td>Off</td></tr>
+</table>
+<pre><code>ALTER DATABASE current SET AUTOMATIC_TUNING (FORCE_LAST_GOOD_PLAN = ON, CREATE_INDEX = ON, DROP_INDEX = OFF);
+SELECT * FROM sys.database_automatic_tuning_options;
+SELECT * FROM sys.dm_db_tuning_recommendations;</code></pre>
+<ul>
+<li>Set at server level (logical server) and have DBs <b>inherit</b>, or per database. Query Store must be on (READ_WRITE).</li>
+<li>Automatic tuning validates each change and reverts it if performance gets worse. Email notifications via Azure Automation/Logic Apps; history in the AutomaticTuning diagnostic log.</li>
+</ul>
+<h4>Server settings and Resource Governor</h4>
+<ul>
+<li>VM/MI: <code>sp_configure</code> (max server memory, MAXDOP, cost threshold for parallelism, optimize for ad hoc workloads). SQL DB: none; use database-scoped config.</li>
+<li><b>Resource Governor</b> (SQL Server Enterprise, MI): resource pools (CPU/memory/IOPS caps), workload groups, a classifier function in master. Not in SQL DB.</li>
+</ul>
+<pre><code>CREATE RESOURCE POOL ReportPool WITH (MAX_CPU_PERCENT = 30, CAP_CPU_PERCENT = 40);
+CREATE WORKLOAD GROUP ReportGroup USING ReportPool;
+GO
+CREATE FUNCTION dbo.rg_classifier() RETURNS sysname WITH SCHEMABINDING AS
+BEGIN RETURN CASE WHEN SUSER_SNAME() = 'report_user' THEN N'ReportGroup' ELSE N'default' END; END;
+GO
+ALTER RESOURCE GOVERNOR WITH (CLASSIFIER_FUNCTION = dbo.rg_classifier);
+ALTER RESOURCE GOVERNOR RECONFIGURE;</code></pre>
+<h4>Scaling compute and storage</h4>
+<ul>
+<li>SQL DB: change service objective / vCores; serverless max vCores; add storage (max size); elastic pool resize.</li>
+<li>MI: change vCores/storage (long-running; GP uses a new VM; plan in maintenance window).</li>
+<li>VMs: resize VM (restart), add/stripe disks, Premium SSD v2 lets you change IOPS/throughput live.</li>
+<li>Automate scaling with Azure Automation runbooks or alerts (no native auto-scale except serverless).</li>
+</ul>
+
+<h3 id="d3-iqp">Intelligent query processing &amp; database-scoped configuration</h3>
+<table>
+<tr><th>Feature</th><th>Compat level</th><th>Fixes</th></tr>
+<tr><td>Adaptive joins (batch mode)</td><td>140</td><td>Chooses hash vs nested loops at run time by row count</td></tr>
+<tr><td>Interleaved execution (MSTVF)</td><td>140</td><td>Bad estimates from multi-statement TVFs (used to guess 1 or 100 rows)</td></tr>
+<tr><td>Memory grant feedback (batch mode)</td><td>140</td><td>Spills / excessive grants on repeated queries</td></tr>
+<tr><td>Memory grant feedback (row mode)</td><td>150</td><td>Same, row mode</td></tr>
+<tr><td>Batch mode on rowstore</td><td>150</td><td>Analytic queries on tables without columnstore</td></tr>
+<tr><td>Table variable deferred compilation</td><td>150</td><td>Table variables estimated as 1 row</td></tr>
+<tr><td>Scalar UDF inlining</td><td>150</td><td>Slow row-by-row scalar UDFs</td></tr>
+<tr><td>Approximate query processing (<code>APPROX_COUNT_DISTINCT</code>)</td><td>n/a</td><td>Fast distinct counts on huge sets</td></tr>
+<tr><td>Memory grant feedback percentile &amp; persistence</td><td>140/150 + QS</td><td>Feedback survives plan eviction; less oscillation</td></tr>
+<tr><td><b>Parameter Sensitive Plan (PSP) optimization</b></td><td>160</td><td>Parameter sniffing: caches multiple plans per query by parameter range</td></tr>
+<tr><td>DOP feedback</td><td>160 (+QS)</td><td>Over-parallelized queries (lowers DOP)</td></tr>
+<tr><td>CE feedback</td><td>160 (+QS)</td><td>Wrong cardinality model assumptions</td></tr>
+<tr><td>Optimized plan forcing</td><td>160 (+QS)</td><td>Faster compile of forced plans</td></tr>
+</table>
+<div class="you"><b>For you</b>
+Most IQP features turn on just by raising <code>COMPATIBILITY_LEVEL</code>. SQL Server 2017=140, 2019=150, 2022=160 (2025/Azure also offer 170). Upgrade path in exam answers: <i>migrate → keep old compat → enable Query Store → capture baseline → raise compat → use Query Store to fix regressions</i>.</div>
+<h4>Database-scoped configuration</h4>
+<pre><code>ALTER DATABASE SCOPED CONFIGURATION SET MAXDOP = 4;
+ALTER DATABASE SCOPED CONFIGURATION SET LEGACY_CARDINALITY_ESTIMATION = ON;
+ALTER DATABASE SCOPED CONFIGURATION SET PARAMETER_SNIFFING = OFF;
+ALTER DATABASE SCOPED CONFIGURATION SET QUERY_OPTIMIZER_HOTFIXES = ON;
+ALTER DATABASE SCOPED CONFIGURATION SET OPTIMIZE_FOR_AD_HOC_WORKLOADS = ON;
+ALTER DATABASE SCOPED CONFIGURATION SET IDENTITY_CACHE = OFF;
+ALTER DATABASE SCOPED CONFIGURATION SET ELEVATE_ONLINE = WHEN_SUPPORTED;
+ALTER DATABASE SCOPED CONFIGURATION SET BATCH_MODE_ON_ROWSTORE = OFF;  -- turn off one IQP feature
+ALTER DATABASE SCOPED CONFIGURATION CLEAR PROCEDURE_CACHE;          -- per-DB "DBCC FREEPROCCACHE"
+ALTER DATABASE SCOPED CONFIGURATION FOR SECONDARY SET MAXDOP = 8;    -- for readable secondaries
+SELECT * FROM sys.database_scoped_configurations;</code></pre>
+<div class="trap"><b>Exam trap</b>
+In Azure SQL Database you can't run <code>sp_configure</code> or <code>DBCC FREEPROCCACHE</code> for the server. The answer is a <b>database-scoped configuration</b>. To fix one regression without lowering the compat level for everything, disable the single IQP feature (e.g. <code>BATCH_MODE_ON_ROWSTORE = OFF</code>) or use a Query Store hint.</div>
+
+<!-- ================================================================ -->
+<div class="note"><b>Azure SQL Database row-versioning and ADR</b>
+Azure SQL Database has Accelerated Database Recovery (ADR) enabled. Its row versions use the Persistent Version Store (PVS) in the user database rather than the traditional tempdb version store. RCSI does not remove write/write blocking: writers still acquire locks. Therefore, do not answer that Azure SQL Database RCSI necessarily increases tempdb version-store usage. Monitor PVS size and cleanup separately; PVS consumes database storage.</div>
+
+<h2 id="d4">Domain 4 · Configure and manage automation of tasks <span class="weight">15–20%</span></h2>
+<div class="obj"><b>Official objectives</b>
+<ul>
+<li><b>SQL Server Agent jobs:</b> schedules for maintenance jobs; job alerts and notifications; troubleshoot jobs.</li>
+<li><b>Automate deployment:</b> ARM and Bicep templates; Azure PowerShell; Azure CLI; monitor and troubleshoot deployments.</li>
+<li><b>Database tasks in Azure:</b> elastic jobs; database tasks via automation; alerts and notifications; troubleshoot automated tasks.</li>
+</ul></div>
+
+<h3 id="d4-agent">SQL Server Agent (MI and VMs)</h3>
+<ul>
+<li>Available on <b>SQL Server on VMs</b> and <b>Managed Instance</b>. Not on SQL Database.</li>
+<li>MI differences: Agent is always running (you can't stop it). Job steps can be T-SQL, SSIS and replication; <b>CmdExec and PowerShell steps are not supported</b>. Agent notifications use the Database Mail profile named <b><code>AzureManagedInstance_dbmail_profile</code></b>. Alerts on error number and severity work.</li>
+<li>Objects: jobs, steps, schedules (shared across jobs), operators, alerts (on error number, severity, perf condition, WMI), proxies + credentials.</li>
+<li>Notifications: Database Mail profile + Agent mail profile enabled (on VMs: SQL Agent properties → Alert System); operator; job's Notifications page (on failure/success/completion).</li>
+</ul>
+<pre><code>EXEC msdb.dbo.sp_add_operator @name = N'DBA', @email_address = N'dba@contoso.com';
+EXEC msdb.dbo.sp_add_alert @name = N'Severity 024', @severity = 24, @include_event_description_in = 1;
+EXEC msdb.dbo.sp_add_notification @alert_name = N'Severity 024', @operator_name = N'DBA', @notification_method = 1;
+EXEC msdb.dbo.sp_update_job @job_name = N'IndexMaint', @notify_level_email = 2, @notify_email_operator_name = N'DBA'; -- 2 = on failure</code></pre>
+<h4>Troubleshooting Agent jobs</h4>
+<ul>
+<li>Job history: <code>msdb.dbo.sysjobhistory</code> (+ <code>sysjobs</code>, <code>sysjobactivity</code>), step output files, Agent error log.</li>
+<li>Common causes: job owner login disabled/deleted (set owner to a stable login), step runs under Agent service account without permissions (use proxy), schedule disabled, Agent stopped (VM), Database Mail not configured or profile not set for Agent, history retention purged too aggressively.</li>
+<li>In an AG: jobs and logins are not replicated; create them on all replicas and add a step that checks <code>sys.fn_hadr_is_primary_replica</code>. (SQL Server 2022 <b>contained AGs</b> include msdb and master objects.)</li>
+</ul>
+
+<h3 id="d4-iac">ARM / Bicep / PowerShell / CLI</h3>
+<pre><code>// main.bicep
+param location string = resourceGroup().location
+param adminGroupObjectId string
+resource sql 'Microsoft.Sql/servers@2023-08-01-preview' = {
+  name: 'sql-ops-${uniqueString(resourceGroup().id)}'
+  location: location
+  properties: {
+    administrators: { administratorType: 'ActiveDirectory', azureADOnlyAuthentication: true,
+      login: 'sql-admins', sid: adminGroupObjectId, tenantId: subscription().tenantId, principalType: 'Group' }
+    minimalTlsVersion: '1.2'
+    publicNetworkAccess: 'Disabled'
+  }
+}
+resource db 'Microsoft.Sql/servers/databases@2023-08-01-preview' = {
+  parent: sql
+  name: 'appdb'
+  location: location
+  sku: { name: 'GP_S_Gen5', tier: 'GeneralPurpose', family: 'Gen5', capacity: 2 }
+  properties: { autoPauseDelay: 60, minCapacity: json('0.5') }
+}</code></pre>
+<pre><code># Deploy / preview
+az deployment group what-if  -g rg-sql -f main.bicep -p adminGroupObjectId=...
+az deployment group create   -g rg-sql -f main.bicep -p adminGroupObjectId=...
+# CLI
+az sql server create -g rg-sql -n sqlsrv01 -l westeurope --enable-ad-only-auth --external-admin-principal-type Group ...
+az sql db create -g rg-sql -s sqlsrv01 -n appdb --edition GeneralPurpose --compute-model Serverless -f Gen5 -c 2 --auto-pause-delay 60
+az sql db update -g rg-sql -s sqlsrv01 -n appdb --service-objective GP_Gen5_4
+az sql server firewall-rule create -g rg-sql -s sqlsrv01 -n office --start-ip-address 203.0.113.5 --end-ip-address 203.0.113.5
+# PowerShell
+New-AzSqlServer -ResourceGroupName rg-sql -ServerName sqlsrv01 -Location westeurope -SqlAdministratorCredentials (Get-Credential)
+New-AzSqlDatabase -ResourceGroupName rg-sql -ServerName sqlsrv01 -DatabaseName appdb -Edition GeneralPurpose -VCore 2 -ComputeGeneration Gen5
+Set-AzSqlDatabase  -ResourceGroupName rg-sql -ServerName sqlsrv01 -DatabaseName appdb -RequestedServiceObjectiveName GP_Gen5_4
+New-AzResourceGroupDeployment -ResourceGroupName rg-sql -TemplateFile main.bicep</code></pre>
+<ul>
+<li>Deployment modes: <b>Incremental</b> (default; leaves resources not in the template) vs <b>Complete</b> (deletes resources in the RG not in the template). Deployment stacks for managed lifecycle.</li>
+<li><b>what-if</b> previews changes. Parameters files (<code>.bicepparam</code> / JSON); secrets from Key Vault references, never hard-coded.</li>
+<li>Monitor/troubleshoot: Resource group → <b>Deployments</b> blade (operation details, error codes), <b>Activity log</b>, <code>az deployment group show</code> / <code>az deployment operation group list</code>, <code>Get-AzResourceGroupDeploymentOperation</code>. Common errors: name already taken (server names are global), quota/region capacity, invalid SKU for region, missing permissions, dependency order (<code>dependsOn</code> / <code>parent</code>), policy denial (RequestDisallowedByPolicy).</li>
+<li>CI/CD: GitHub Actions / Azure DevOps pipelines; DACPAC deployments for schema (SqlPackage).</li>
+</ul>
+
+<h3 id="d4-elastic">Elastic jobs, automation, alerts</h3>
+<h4>Elastic jobs (SQL Database's replacement for Agent)</h4>
+<ul>
+<li>Components: <b>elastic job agent</b> (Azure resource) + <b>job database</b> (an Azure SQL DB, S1 or higher recommended, holds job definitions/history in the <code>jobs</code> schema) + <b>target groups</b> + <b>jobs</b> / <b>job steps</b> (T-SQL).</li>
+<li>Targets: a server (all DBs, enumerated at run time), an elastic pool, a single DB, and <b>exclude</b> members. Can target SQL DB across servers/subscriptions. (Elastic jobs target Azure SQL Database; for MI use Agent.)</li>
+<li>Authentication: <b>user-assigned managed identity</b> (recommended) or database-scoped credentials (job credential / refresh credential for enumerating DBs in master).</li>
+<li>Steps run "at least once": write <b>idempotent</b> scripts. Retries and timeouts per step. Output can go to a table.</li>
+<li>Private endpoints supported for the agent to reach targets.</li>
+</ul>
+<pre><code>-- In the job database
+EXEC jobs.sp_add_target_group @target_group_name = N'AllProd';
+EXEC jobs.sp_add_target_group_member @target_group_name = N'AllProd',
+     @target_type = N'SqlServer', @server_name = N'sqlprod01.database.windows.net';
+EXEC jobs.sp_add_target_group_member @target_group_name = N'AllProd', @membership_type = N'Exclude',
+     @target_type = N'SqlDatabase', @server_name = N'sqlprod01.database.windows.net', @database_name = N'scratch';
+EXEC jobs.sp_add_job @job_name = N'IndexMaint', @schedule_interval_type = N'Days', @schedule_interval_count = 1;
+EXEC jobs.sp_add_jobstep @job_name = N'IndexMaint', @command = N'EXEC dbo.IndexOptimize ...',
+     @target_group_name = N'AllProd', @retry_attempts = 3;
+EXEC jobs.sp_start_job N'IndexMaint';
+SELECT * FROM jobs.job_executions ORDER BY start_time DESC;</code></pre>
+<h4>Other automation options</h4>
+<table>
+<tr><th>Tool</th><th>Use</th></tr>
+<tr><td><b>Azure Automation runbooks</b> (PowerShell/Python) + schedules</td><td>Scale a DB at night, run maintenance with <code>Invoke-Sqlcmd</code>, start/stop VMs; Hybrid Runbook Worker for on-prem.</td></tr>
+<tr><td><b>Logic Apps</b> / Power Automate</td><td>Low-code workflows, e.g., email automatic tuning recommendations.</td></tr>
+<tr><td><b>Azure Functions</b> (timer trigger)</td><td>Code-based scheduled tasks.</td></tr>
+<tr><td>Azure Data Factory</td><td>Data movement / ETL schedules.</td></tr>
+<tr><td>Azure Policy</td><td>Enforce config (e.g., auditing on, TDE on, Entra-only auth) with deny/deployIfNotExists.</td></tr>
+</table>
+<h4>Alerts and notifications</h4>
+<ul>
+<li><b>Azure Monitor alert rule</b> = scope (resource) + condition + <b>action group</b>.</li>
+<li>Signal types: <b>metric</b> (CPU % &gt; 80 for 5 min, storage %, deadlocks, failed connections), <b>log search</b> (KQL over Log Analytics, e.g., failed elastic job executions, audit events), <b>activity log</b> (someone deleted a DB, scaled a server, Service Health).</li>
+<li>Action groups: email/SMS/push/voice, webhook, <b>Automation runbook</b>, Logic App, Function, ITSM, Event Hub.</li>
+<li>Dynamic thresholds learn the baseline (good for "alert on unusual CPU").</li>
+<li>Elastic job failures: query <code>jobs.job_executions</code> where <code>lifecycle = 'Failed'</code>, or send to Log Analytics and alert.</li>
+</ul>
+<h4>Troubleshoot automated tasks</h4>
+<ul>
+<li>Elastic jobs: check <code>jobs.job_executions</code> (lifecycle, last_message), credential/managed identity has a user and permissions in each target DB, refresh credential in master, firewall/private endpoint allows the agent, script idempotent.</li>
+<li>Runbooks: job streams (output, error), Automation account identity's RBAC and SQL permissions, module versions (Az.Sql), schedules linked.</li>
+<li>Alerts: action group test, alert rule enabled, correct aggregation/frequency, fired alerts history.</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="d5">Domain 5 · Plan and configure HA/DR <span class="weight">20–25%</span></h2>
+<div class="obj"><b>Official objectives</b>
+<ul>
+<li><b>Plan strategy:</b> recommend HA/DR from RPO/RTO; hybrid; Azure-specific; testing procedure.</li>
+<li><b>Backup and restore:</b> strategy; backup with native tools; restore with native tools; point-in-time; long-term retention; T-SQL backup/restore; backup to and restore from cloud storage.</li>
+<li><b>Configure HA/DR:</b> active geo-replication; Always On AGs on MI and Azure VMs; failover groups; FCIs on Azure VMs; log shipping; monitor; troubleshoot.</li>
+</ul></div>
+
+<h3 id="d5-plan">Strategy by RPO / RTO</h3>
+<table>
+<tr><th>Option</th><th>Platform</th><th>Protects against</th><th>RPO</th><th>RTO</th><th>Notes</th></tr>
+<tr><td>Built-in HA (local)</td><td>SQL DB / MI</td><td>Node failure</td><td>0</td><td>Seconds</td><td>Included. BC/Premium faster failover than GP.</td></tr>
+<tr><td><b>Zone redundancy</b></td><td>SQL DB (vCore GP/BC/Hyperscale; DTU Premium only), MI where supported</td><td>Availability-zone loss inside a region</td><td>0 for a single-zone failure</td><td>Seconds (service-managed)</td><td>Regional and tier/hardware prerequisites apply; it is not a cross-region DR strategy.</td></tr>
+<tr><td>PITR (restore)</td><td>SQL DB / MI</td><td>User error (bad DELETE)</td><td>~5–10 min (log backup)</td><td>Minutes–hours (size)</td><td>Restores as a <b>new</b> database.</td></tr>
+<tr><td><b>Geo-restore</b></td><td>SQL DB / MI</td><td>Region loss</td><td><b>≤ 1 hour</b></td><td><b>≤ 12 hours</b></td><td>Cheapest DR; needs geo-redundant backup storage (GRS/GZRS).</td></tr>
+<tr><td><b>Active geo-replication</b></td><td>SQL DB only</td><td>Region loss, read offload</td><td>~5 s (async)</td><td>Seconds–minutes (manual)</td><td>Up to 4 readable secondaries; you change connection strings.</td></tr>
+<tr><td><b>Failover group</b></td><td>SQL DB and MI</td><td>Region loss</td><td>~5 s</td><td>~1 h with automatic policy (grace period); seconds manual</td><td>Listener endpoints don't change; groups many DBs.</td></tr>
+<tr><td>AG on VMs</td><td>SQL on VM</td><td>VM/zone/region</td><td>0 (sync) / seconds (async)</td><td>Seconds</td><td>You manage WSFC, quorum, listener.</td></tr>
+<tr><td>FCI on VMs</td><td>SQL on VM</td><td>VM / instance failure</td><td>0</td><td>Seconds–minutes</td><td>Shared storage; protects instance, not storage.</td></tr>
+<tr><td>Log shipping</td><td>SQL on VM / on-prem</td><td>Region</td><td>Minutes (backup interval)</td><td>Minutes–hours (manual)</td><td>Cheap, simple, Standard Edition friendly.</td></tr>
+</table>
+<p><b>Zone-redundancy caveat:</b> support is not simply "all vCore tiers everywhere." For SQL Database, Basic and Standard DTU do not support it; DTU support is Premium only. vCore support includes General Purpose, Business Critical, and Hyperscale, subject to regional availability. General Purpose requires standard-series (Gen5) hardware; Hyperscale requires zone-redundant or geo-zone-redundant backup storage, and zone redundancy must be chosen when the database is created. MI support is also region- and configuration-dependent. Verify region, tier, hardware, and backup-storage prerequisites before selecting it.</p>
+<h4>Hybrid HA/DR</h4>
+<ul>
+<li>AG with an Azure VM as an async replica for DR (needs VPN/ExpressRoute; domain/WSFC spanning, or distributed AG between two clusters).</li>
+<li><b>MI link</b>: SQL Server ↔ MI DR (SQL Server 2022 supports failback from MI).</li>
+<li>Backup to URL from on-prem, restore in Azure; Azure Site Recovery for whole VMs (crash-consistent; not ideal for SQL; use AG).</li>
+<li><b>Free DR replica</b> licensing: with Software Assurance / PAYG, one passive secondary for HA and one for DR in Azure are free of SQL license cost, as long as they stay passive (no read workloads, no active backups).</li>
+</ul>
+<h4>Testing an HA/DR plan</h4>
+<ul>
+<li>Schedule DR drills: planned failover of failover groups / AGs, then fail back; measure actual RTO/RPO against targets.</li>
+<li>Test restores regularly (restore a PITR copy, run DBCC CHECKDB, compare row counts).</li>
+<li>For SQL DB, test zone-redundant failover with the "Failover" action (<code>az sql db failover</code> / <code>Invoke-AzSqlDatabaseFailover</code>) or with Azure Chaos Studio.</li>
+<li>Document runbooks; verify app retry logic and connection strings (listener names, <code>MultiSubnetFailover=True</code>).</li>
+</ul>
+
+<h3 id="d5-backup">Backup &amp; restore</h3>
+<h4>Azure SQL Database &amp; MI automated backups</h4>
+<ul>
+<li>Full weekly, differential every 12 or 24 hours, log every ~5–10 minutes. Stored in RA-GRS by default (choose LRS, ZRS, GRS, GZRS at creation; affects geo-restore ability).</li>
+<li><b>PITR retention: 1–35 days</b> (default 7; Basic DTU max 7). Hyperscale uses storage snapshots (fast, size-independent restores).</li>
+<li>Restore types (always to a new database): point-in-time, <b>deleted database</b> restore (within retention), <b>geo-restore</b> (to any region, from geo-replicated backups), LTR restore.</li>
+<li><b>Long-term retention (LTR)</b>: weekly (W), monthly (M), yearly (Y) full backups kept up to <b>10 years</b>. Example: <code>W=4 weeks, M=12 months, Y=5 years, WeekOfYear=1</code>.</li>
+<li>SQL DB: no BACKUP T-SQL. Export to <b>BACPAC</b> for a logical copy (not transactionally consistent unless taken from a copy).</li>
+</ul>
+<pre><code># PITR to a new DB
+az sql db restore -g rg -s sqlsrv01 -n appdb --dest-name appdb_0915 --time "2026-12-09T09:15:00Z"
+# LTR policy
+az sql db ltr-policy set -g rg -s sqlsrv01 -n appdb --weekly-retention P4W --monthly-retention P12M --yearly-retention P5Y --week-of-year 1
+# Short-term retention
+az sql db str-policy set -g rg -s sqlsrv01 -n appdb --retention-days 35 --diffbackup-hours 12</code></pre>
+<div class="trap"><b>Exam trap</b>
+You can't restore over the existing database in SQL DB/MI. PITR creates a new DB; to replace, rename/drop the old one and rename the new one. And you can't restore a SQL DB backup to SQL Server (use BACPAC). MI native backups (COPY_ONLY to URL) restore to SQL Server only when the source update policy/database format is compatible with the target engine version. SQL Server 2022 policy aligns to SQL Server 2022; SQL Server 2025 policy aligns to SQL Server 2025; Always-up-to-date is not a version-aligned downgrade/restore path.</div>
+<h4>Native tools and T-SQL (VM, MI, on-prem)</h4>
+<pre><code>-- Credential: SAS token (name = container URL)
+CREATE CREDENTIAL [https://acct.blob.core.windows.net/backups]
+  WITH IDENTITY = 'SHARED ACCESS SIGNATURE', SECRET = 'sv=2024-...';   -- no leading '?'
+
+BACKUP DATABASE Sales
+  TO URL = 'https://acct.blob.core.windows.net/backups/Sales_1.bak',
+     URL = 'https://acct.blob.core.windows.net/backups/Sales_2.bak'   -- striping for large DBs
+  WITH COMPRESSION, CHECKSUM, FORMAT, MAXTRANSFERSIZE = 4194304, BLOCKSIZE = 65536, STATS = 10;
+
+BACKUP LOG Sales TO URL = 'https://acct.blob.core.windows.net/backups/Sales_log.trn' WITH COMPRESSION, CHECKSUM;
+
+-- MI: only COPY_ONLY full backups allowed (and not with service-managed TDE)
+BACKUP DATABASE Sales TO URL = '...' WITH COPY_ONLY, COMPRESSION;
+
+-- Restore with point in time (VM / on-prem)
+RESTORE DATABASE Sales FROM URL = '.../Sales_1.bak', URL = '.../Sales_2.bak' WITH NORECOVERY, REPLACE;
+RESTORE LOG Sales FROM URL = '.../Sales_log.trn' WITH STOPAT = '2026-12-09T09:15:00', RECOVERY;
+
+-- MI: native restore of an on-prem backup (no WITH options like MOVE/NORECOVERY)
+RESTORE DATABASE Sales FROM URL = 'https://acct.blob.core.windows.net/backups/Sales_full.bak';</code></pre>
+<ul>
+<li>Backup to URL uses <b>block blobs</b> with SAS credentials (preferred; striping up to 64 URLs). Older page-blob method used storage account key credentials. SQL Server 2022 also supports S3-compatible storage. MI supports managed identity credentials.</li>
+<li>SQL on VMs: <b>Automated Backup</b> (SQL IaaS extension) to a storage account with retention up to 90 days, or <b>Azure Backup for SQL Server in Azure VMs</b> (central vault, log backups every 15 min, long-term retention, PITR to any point, no-storage-account-management). File-snapshot backups for data files on Azure blobs.</li>
+<li>Strategy for VMs: Full weekly + diff daily + log every 15 min is a typical exam answer; for RPO ≤ 15 min, log backups every ≤15 min.</li>
+</ul>
+
+<h3 id="d5-geo">Active geo-replication &amp; failover groups</h3>
+<table>
+<tr><th></th><th>Active geo-replication</th><th>Failover group</th></tr>
+<tr><td>Platform</td><td><b>SQL DB only</b></td><td><b>SQL DB and MI</b></td></tr>
+<tr><td>Scope</td><td>One database</td><td>Group of DBs on one server (SQL DB) or <b>all user DBs on the instance (MI)</b></td></tr>
+<tr><td>Secondaries</td><td>Up to <b>4</b>, any region (incl. same region), readable, can chain</td><td><b>One</b> secondary server/instance in another region</td></tr>
+<tr><td>Endpoints</td><td>Each DB has its own server name → app must change connection string on failover</td><td><b>Read-write listener</b> <code>&lt;fog&gt;.database.windows.net</code> and <b>read-only listener</b> <code>&lt;fog&gt;.secondary.database.windows.net</code>, stay the same after failover</td></tr>
+<tr><td>Failover</td><td>Manual (planned or forced)</td><td>Manual, or automatic with <b>Microsoft-managed</b> policy after a <b>grace period (min 1 h)</b>. Microsoft recommends <b>customer-managed</b> (manual) failover.</td></tr>
+<tr><td>Commands</td><td><code>ALTER DATABASE db ADD SECONDARY ON SERVER s2;</code> / portal <i>Replicas</i> / <code>az sql db replica create</code>; failover: <code>az sql db replica set-primary</code></td><td><code>az sql failover-group create</code>; <code>az sql failover-group set-primary</code> (add <code>--allow-data-loss</code> for forced)</td></tr>
+<tr><td>Secondary tier</td><td colspan="2">Same service tier/compute recommended (smaller secondary can lag and throttle the primary: log rate). Secondary is billed unless designated as a <b>standby replica</b> (DR-only, license-free compute discount for SQL DB/MI where offered).</td></tr>
+</table>
+<ul>
+<li><b>Planned failover</b>: synchronizes first, no data loss (for drills, region migration). <b>Forced failover</b>: immediate, possible data loss (region outage).</li>
+<li>Logins: use contained/Entra users, or create SQL logins on the secondary server with the same SID. DB-level firewall rules replicate; server-level rules don't.</li>
+<li>MI failover groups need the two instances' VNets connected (global VNet peering) and same tier/size; the secondary MI must be empty at creation; both use the same DNS zone (set when creating the secondary).</li>
+<li>Monitor: <code>sys.geo_replication_links</code>, <code>sys.dm_geo_replication_link_status</code> (replication_lag_sec, last_replication), portal replica status. On MI: <code>sys.dm_hadr_database_replica_states</code>.</li>
+<li>To guarantee commit on the secondary for a critical transaction: <code>EXEC sp_wait_for_database_copy_sync @target_server, @target_database;</code></li>
+</ul>
+
+<h3 id="d5-vm">AG, FCI and log shipping on Azure VMs</h3>
+<h4>Availability groups on VMs</h4>
+<ul>
+<li>Same as on-prem: WSFC (or Pacemaker on Linux), endpoints on 5022, sync/async commit, automatic seeding, readable secondaries, backup preference.</li>
+<li>Put replicas in different <b>availability zones</b> (or availability set) for HA, different region for DR.</li>
+<li><b>Quorum witness</b>: <b>Cloud Witness</b> (Azure Storage account) recommended; disk witness only with shared disks; file share witness also possible.</li>
+<li><b>Listener / connectivity</b> — the Azure-specific part:
+  <ul>
+    <li><b>Multi-subnet deployment</b> (each replica VM in a different subnet): <b>no load balancer or DNN needed</b>; listener has one IP per subnet; clients use <code>MultiSubnetFailover=True</code>. Recommended for new deployments.</li>
+    <li>Single subnet: Azure doesn't support gratuitous ARP, so use <b>Distributed Network Name (DNN)</b> (SQL 2019 CU8+, Windows 2016+) or an <b>Azure Load Balancer</b> (Standard SKU, <b>floating IP / direct server return enabled</b>, health probe port, e.g., 59999, set on the cluster IP resource).</li>
+  </ul></li>
+<li>Create with the portal (SQL VM → High availability), Azure CLI <code>az sql vm group</code> / <code>az sql vm add-to-group</code>, or manually.</li>
+<li><b>Contained AG</b> (SQL Server 2022): includes users, logins, permissions, Agent jobs in the AG.</li>
+<li><b>Distributed AG</b>: AG of AGs; across clusters/regions/domains; basis of MI link.</li>
+</ul>
+<h4>"Always On AG on SQL Managed Instance"</h4>
+<ul>
+<li>MI already runs AG technology internally (BC: 4 replicas; failover groups). The configurable piece is the <b>MI link</b>: you create an AG on SQL Server and a distributed AG to MI (via SSMS wizard, PowerShell or T-SQL). You don't build WSFC for MI.</li>
+</ul>
+<h4>Failover Cluster Instances on VMs</h4>
+<table>
+<tr><th>Shared storage</th><th>Notes</th></tr>
+<tr><td><b>Azure shared disks</b> (Premium SSD / Ultra)</td><td>SCSI persistent reservations; VMs in an availability set (or zones with ZRS disks); like an on-prem SAN. Recommended.</td></tr>
+<tr><td>Premium file share (SMB)</td><td>Simple, uses Azure Files; good for many FCIs.</td></tr>
+<tr><td>Storage Spaces Direct (S2D)</td><td>Windows 2016+; local disks mirrored between nodes; same-region.</td></tr>
+</table>
+<ul><li>Connectivity: same as AG: multi-subnet, DNN (SQL 2019 CU2+), or load balancer. FCI protects the instance; combine with AG for DR.</li></ul>
+<h4>Log shipping</h4>
+<ul>
+<li>Backup job (primary) → copy job → restore job (secondary, <code>NORECOVERY</code> or <code>STANDBY</code> for read-only between restores). Monitor server optional. Can use Azure Files/URL share.</li>
+<li>Failover is manual: final tail-log backup with <code>NORECOVERY</code> on primary, restore remaining logs, <code>RESTORE ... WITH RECOVERY</code>, redirect apps.</li>
+<li>Monitor: <code>msdb.dbo.log_shipping_monitor_primary</code>/<code>_secondary</code>, <code>sp_help_log_shipping_monitor</code>, alert thresholds (backup/restore delay).</li>
+</ul>
+<h4>Monitor and troubleshoot HA/DR</h4>
+<ul>
+<li>AG: dashboard, <code>sys.dm_hadr_availability_replica_states</code>, <code>sys.dm_hadr_database_replica_states</code> (log_send_queue_size, redo_queue_size, synchronization_state), AlwaysOn_health XE session, cluster log (<code>Get-ClusterLog</code>).</li>
+<li>Typical Azure issues: listener not reachable (load balancer probe port blocked by NSG/Windows firewall, floating IP off, wrong probe on cluster IP), lease timeouts from network latency (tune cluster thresholds: <code>SameSubnetThreshold</code>, <code>CrossSubnetThreshold</code>), quorum lost (missing cloud witness), redo queue on undersized secondary.</li>
+<li>Geo-replication: lag in <code>sys.dm_geo_replication_link_status</code>; secondary smaller tier → log rate throttling on primary; secondary not reachable after failover because of server-level firewall rules or logins without matching SIDs.</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="numbers">Numbers to memorize</h2>
+<table>
+<tr><th>Fact</th><th>Value</th></tr>
+<tr><td>PITR retention (SQL DB / MI)</td><td>1–35 days, default 7 (Basic max 7)</td></tr>
+<tr><td>LTR max</td><td>10 years</td></tr>
+<tr><td>Automated backup frequency</td><td>Full weekly · diff 12/24 h · log ~5–10 min</td></tr>
+<tr><td>Geo-restore RPO / RTO</td><td>≤ 1 h / ≤ 12 h</td></tr>
+<tr><td>Active geo-replication secondaries</td><td>Up to 4 (SQL DB only)</td></tr>
+<tr><td>Failover group secondaries</td><td>1; automatic grace period min 1 h</td></tr>
+<tr><td>Geo-replication typical RPO</td><td>~5 s</td></tr>
+<tr><td>Business Critical replicas</td><td>4 (1 primary + 3 secondaries; 1 readable for free)</td></tr>
+<tr><td>Hyperscale max size / named replicas / HA replicas</td><td>128 TB / up to 30 / 0–4</td></tr>
+<tr><td>GP / BC max size (SQL DB)</td><td>4 TB</td></tr>
+<tr><td>Serverless min auto-pause</td><td>15 minutes</td></tr>
+<tr><td><code>sys.dm_db_resource_stats</code></td><td>15 s intervals, ~1 h</td></tr>
+<tr><td><code>sys.resource_stats</code> (master)</td><td>5 min intervals, 14 days</td></tr>
+<tr><td>Azure Monitor metrics retention</td><td>93 days</td></tr>
+<tr><td>MI public endpoint port</td><td>3342</td></tr>
+<tr><td>Redirect connection ports</td><td>11000–11999</td></tr>
+<tr><td>AG endpoint / LB probe example</td><td>5022 / 59999</td></tr>
+<tr><td>Index maintenance thresholds</td><td>Reorganize 5–30 %, Rebuild &gt; 30 %</td></tr>
+<tr><td>Compat levels</td><td>130 = 2016 · 140 = 2017 · 150 = 2019 · 160 = 2022 · 170 = 2025</td></tr>
+<tr><td>LRS max duration</td><td>30 days</td></tr>
+<tr><td>Query Store READ_ONLY reason when full</td><td>65536</td></tr>
+<tr><td>TDE encryption_state 3</td><td>Encrypted</td></tr>
+<tr><td>Firewall error</td><td>40615</td></tr>
+</table>
+
+<!-- ================================================================ -->
+<h2 id="practice">Practice exam · 82 core questions + 8 bonus HA/DR questions</h2>
+<p class="sub">The practice set is deliberately weighted to approximate the official domain ranges, not to predict the live exam question count. Core + bonus question counts by domain: D1 16, D2 18, D3 18, D4 16, D5 22 (90 total including bonus). This is a study-bank weighting, not a prediction of the live exam composition.</p>
+<p>Original questions in the real exam's style. Answer on paper first, then open the answer. Target: <b>48+/60 (80%)</b> before you book. Domain tags show where to go back if you miss one.</p>
+
+<h3>Domain 1 · Data platform</h3>
+
+<div class="q"><span class="tag">D1 · offering</span><span class="qn">1.</span>A company is moving a 900 GB on-prem SQL Server 2016 database. The app uses SQL Server Agent jobs, cross-database queries to two other databases, and a CLR assembly marked SAFE. Management wants the least administrative effort after migration. Which target should you recommend?
+<ol type="A"><li>Azure SQL Database single database</li><li>Azure SQL Database elastic pool</li><li>Azure SQL Managed Instance</li><li>SQL Server on an Azure VM</li></ol>
+<details><summary>Show answer</summary><p class="ans">C</p>MI supports Agent, cross-DB queries and CLR, and is PaaS (no OS/patching). SQL DB lacks Agent and cross-DB queries. A VM works but has more admin effort.</details></div>
+
+<div class="q"><span class="tag">D1 · tiers</span><span class="qn">2.</span>You need an Azure SQL Database that provides the lowest storage latency and lets a reporting app run read-only queries against a replica <b>without extra replica cost</b>. Which tier?
+<ol type="A"><li>General Purpose provisioned</li><li>General Purpose serverless</li><li>Business Critical</li><li>Hyperscale with one named replica</li></ol>
+<details><summary>Show answer</summary><p class="ans">C</p>BC uses local SSD and includes one readable secondary through read scale-out (<code>ApplicationIntent=ReadOnly</code>). Hyperscale named replicas are billed.</details></div>
+
+<div class="q"><span class="tag">D1 · licensing</span><span class="qn">3.</span>You have SQL Server Enterprise licenses with Software Assurance and want to reduce compute cost for a new Azure SQL Database. Which two configurations let you apply Azure Hybrid Benefit? (Choose two.)
+<ol type="A"><li>DTU Premium P2</li><li>vCore General Purpose provisioned</li><li>vCore General Purpose serverless</li><li>vCore Business Critical provisioned</li><li>DTU Standard S3</li></ol>
+<details><summary>Show answer</summary><p class="ans">B and D</p>AHB applies only to vCore provisioned compute. Not DTU, not serverless.</details></div>
+
+<div class="q"><span class="tag">D1 · serverless</span><span class="qn">4.</span>A dev database is used about 2 hours a day at random times. You must minimize cost and accept a delay on the first connection. What do you configure?
+<ol type="A"><li>GP provisioned 2 vCores with reserved capacity</li><li>GP serverless with auto-pause enabled</li><li>Hyperscale serverless</li><li>An elastic pool with one database</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p>Serverless with auto-pause bills compute per second and pauses when idle (storage only). Hyperscale serverless doesn't auto-pause.</details></div>
+
+<div class="q"><span class="tag">D1 · pools</span><span class="qn">5.</span>A SaaS vendor has 200 small tenant databases. Each is busy at different times of day; average usage is low but peaks are high. Which option minimizes cost?
+<ol type="A"><li>200 single databases, each sized for its peak</li><li>An elastic pool with per-database max limits</li><li>One Hyperscale database with all tenants</li><li>A Business Critical managed instance</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p>Elastic pools share resources across DBs whose peaks don't overlap.</details></div>
+
+<div class="q"><span class="tag">D1 · Arc</span><span class="qn">6.</span>Your SQL Server 2022 instances run in your own datacenter and will stay there. Security wants Microsoft Defender for SQL and Microsoft Entra ID logins on these instances. What must you do first?
+<ol type="A"><li>Migrate them to Azure VMs</li><li>Connect the servers to Azure Arc (SQL Server enabled by Azure Arc)</li><li>Install the SQL IaaS Agent extension</li><li>Create a failover group</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p>Arc brings Azure management, Defender and Entra auth for SQL Server 2022 outside Azure. The SQL IaaS extension is for Azure VMs only.</details></div>
+
+<div class="q"><span class="tag">D1 · Fabric</span><span class="qn">7.</span>Developers in a Microsoft Fabric workspace need a transactional database for a new app, and the analytics team wants that data available in OneLake for Power BI with no ETL pipeline. What should you recommend?
+<ol type="A"><li>Azure SQL Managed Instance with ADF copy pipelines</li><li>SQL database in Microsoft Fabric</li><li>A Fabric warehouse</li><li>SQL Server on an Azure VM with CDC</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p>SQL database in Fabric is OLTP and replicates automatically to OneLake. A warehouse is analytical, not an OLTP app database.</details></div>
+
+<div class="q"><span class="tag">D1 · VM config</span><span class="qn">8.</span>You deploy SQL Server on an Azure VM with Premium SSD disks. Which host caching settings should you use?
+<ol type="A"><li>Data: ReadWrite; Log: ReadWrite</li><li>Data: ReadOnly; Log: None</li><li>Data: None; Log: ReadOnly</li><li>Data: ReadOnly; Log: ReadOnly</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p>ReadOnly caching helps data reads; log writes are sequential and should bypass the cache (None).</details></div>
+
+<div class="q"><span class="tag">D1 · VM config</span><span class="qn">9.</span>Yes/No. For SQL Server on an Azure VM:
+<ol type="a"><li>Placing tempdb on the local temporary D: drive is a recommended practice for most VM series. (Y/N)</li><li>Adding more Premium SSD disks always raises IO throughput regardless of VM size. (Y/N)</li><li>A 64 KB allocation unit size is recommended for data and log volumes. (Y/N)</li></ol>
+<details><summary>Show answer</summary><p class="ans">Yes · No · Yes</p>Each VM size caps total uncached disk IOPS/throughput; disks beyond the cap don't help.</details></div>
+
+<div class="q"><span class="tag">D1 · partitioning</span><span class="qn">10.</span>An Orders table partitioned by month must have the oldest month moved to an archive table every month with minimal locking and log usage. Which statement does the core move?
+<ol type="A"><li><code>INSERT INTO Archive SELECT ... ; DELETE ...</code></li><li><code>ALTER TABLE Orders SWITCH PARTITION 1 TO Orders_Archive</code></li><li><code>ALTER PARTITION FUNCTION ... SPLIT RANGE</code></li><li><code>ALTER INDEX ALL ON Orders REBUILD PARTITION = 1</code></li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p>SWITCH is metadata-only. Archive table must match structure, be empty and be on the same filegroup, with aligned indexes. Then MERGE the empty boundary.</details></div>
+
+<div class="q"><span class="tag">D1 · compression</span><span class="qn">11.</span>You want to know how much space PAGE compression will save on a 300 GB table before applying it. What do you run?
+<ol type="A"><li><code>DBCC SHOWCONTIG</code></li><li><code>sp_estimate_data_compression_savings</code></li><li><code>sys.dm_db_index_physical_stats</code></li><li><code>sp_spaceused</code></li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D1 · sharding</span><span class="qn">12.</span>A multi-tenant app is sharded across 40 Azure SQL databases by TenantId. The app must route each request to the right database, and shards must be splittable later. What should you use?
+<ol type="A"><li>Elastic Database client library with a shard map manager</li><li>Active geo-replication</li><li>Elastic query only</li><li>Read scale-out</li></ol>
+<details><summary>Show answer</summary><p class="ans">A</p>The shard map manager gives data-dependent routing; the split-merge tool moves data between shards.</details></div>
+
+<div class="q"><span class="tag">D1 · migration</span><span class="qn">13.</span>You must migrate a 3 TB SQL Server 2019 database to Azure SQL Managed Instance with downtime under 5 minutes. Which two methods meet the requirement? (Choose two.)
+<ol type="A"><li>BACPAC export/import</li><li>Managed Instance link</li><li>Log Replay Service in continuous mode</li><li>Native RESTORE FROM URL of a single full backup</li><li>DMS offline</li></ol>
+<details><summary>Show answer</summary><p class="ans">B and C</p>Both keep the MI copy up to date with logs until a short cutover. BACPAC, single restore and offline DMS need downtime for the whole copy.</details></div>
+
+<div class="q"><span class="tag">D1 · migration</span><span class="qn">14.</span>You must migrate a database to <b>Azure SQL Database</b> with minimal downtime. Which method?
+<ol type="A"><li>Azure DMS online mode</li><li>Transactional replication with the Azure SQL Database as a subscriber</li><li>Log shipping</li><li>MI link</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p>SQL DB can be a push subscriber. Log shipping and MI link don't target SQL DB; DMS to SQL DB is offline.</details></div>
+
+<div class="q"><span class="tag">D1 · migration</span><span class="qn">15.</span>An LRS migration to MI fails. Backups are in one container folder that contains backup files from three different databases. Backups were taken with compression but without CHECKSUM. Which two changes fix it? (Choose two.)
+<ol type="A"><li>Take backups WITH CHECKSUM</li><li>Use a separate folder per database</li><li>Turn off backup compression</li><li>Use page blobs</li><li>Grant the SAS Write and Delete permissions only</li></ol>
+<details><summary>Show answer</summary><p class="ans">A and B</p>LRS needs CHECKSUM and one folder per database. The SAS needs Read and List.</details></div>
+
+<div class="q"><span class="tag">D1 · post-migration</span><span class="qn">16.</span>Put these post-migration steps in order to minimize the risk of plan regressions: (1) raise compatibility level to 160 (2) keep the source compatibility level (3) enable Query Store and capture a baseline (4) use Query Store to find and force regressed plans
+<details><summary>Show answer</summary><p class="ans">2 → 3 → 1 → 4</p></details></div>
+
+<h3>Domain 2 · Security</h3>
+
+<div class="q"><span class="tag">D2 · Entra</span><span class="qn">17.</span>An App Service app must connect to Azure SQL Database without storing any secret. What do you do? (Choose the best two actions.)
+<ol type="A"><li>Enable a managed identity on the App Service</li><li>Create a SQL login with a strong password stored in app settings</li><li>In the database, run <code>CREATE USER [appname] FROM EXTERNAL PROVIDER</code> and grant roles</li><li>Add the app's outbound IPs to the DB firewall only</li></ol>
+<details><summary>Show answer</summary><p class="ans">A and C</p></details></div>
+
+<div class="q"><span class="tag">D2 · Entra</span><span class="qn">18.</span>Your security policy says no SQL authentication may be used on any logical server in the subscription, including new ones. What two things meet this with the least effort? (Choose two.)
+<ol type="A"><li>Enable Microsoft Entra-only authentication on each server</li><li>Assign the built-in Azure Policy that requires Entra-only authentication</li><li>Drop the server admin login</li><li>Deny CONNECT to all SQL users</li></ol>
+<details><summary>Show answer</summary><p class="ans">A and B</p>The server admin login can't be dropped; Entra-only disables it.</details></div>
+
+<div class="q"><span class="tag">D2 · RBAC</span><span class="qn">19.</span>A user is assigned the <b>Owner</b> role on the subscription. They try to SELECT from a table in an Azure SQL Database and get login failed. Why?
+<ol type="A"><li>Owner doesn't include Microsoft.Sql permissions</li><li>Azure RBAC controls the management plane; data access needs a SQL principal</li><li>The database is paused</li><li>Owner requires MFA</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D2 · least privilege</span><span class="qn">20.</span>A monitoring tool needs to read DMVs like <code>sys.dm_exec_requests</code> in one Azure SQL Database but must not read data. Which permission?
+<ol type="A"><li>db_owner</li><li>db_datareader</li><li>VIEW DATABASE STATE</li><li>CONTROL SERVER</li></ol>
+<details><summary>Show answer</summary><p class="ans">C</p></details></div>
+
+<div class="q"><span class="tag">D2 · firewall</span><span class="qn">21.</span>A database is geo-replicated. You want an IP rule that follows the database to the secondary automatically. What do you use?
+<ol type="A"><li>Server-level firewall rule in the portal</li><li><code>sp_set_database_firewall_rule</code> in the user database</li><li><code>sp_set_firewall_rule</code> in master</li><li>A VNet service endpoint</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p>DB-level rules live in the database, replicate with it, and can only be created with T-SQL.</details></div>
+
+<div class="q"><span class="tag">D2 · network</span><span class="qn">22.</span>On-prem users connect over ExpressRoute. The Azure SQL Database must not be reachable from the internet. What do you implement?
+<ol type="A"><li>Service endpoint on the gateway subnet and a VNet rule</li><li>Private endpoint with private DNS, and set Public network access to Disabled</li><li>"Allow Azure services" ON</li><li>Connection policy Proxy</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D2 · TDE</span><span class="qn">23.</span>Compliance requires you to control and be able to revoke the TDE key for Azure SQL Database. Which two Key Vault settings are required? (Choose two.)
+<ol type="A"><li>Soft-delete</li><li>Purge protection</li><li>Public network access disabled</li><li>RBAC Key Vault Administrator for all DBAs</li><li>HSM-backed keys only</li></ol>
+<details><summary>Show answer</summary><p class="ans">A and B</p></details></div>
+
+<div class="q"><span class="tag">D2 · TDE MI</span><span class="qn">24.</span>On Azure SQL MI you try <code>BACKUP DATABASE Sales TO URL = '...' WITH COPY_ONLY</code> and it fails. TDE uses the service-managed key. What's the fix?
+<ol type="A"><li>Remove COPY_ONLY</li><li>Switch TDE to a customer-managed key (or disable TDE on that DB)</li><li>Use a storage account key credential</li><li>Run it on the secondary</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p>A backup encrypted with a key you can't export can't be restored elsewhere, so MI blocks it.</details></div>
+
+<div class="q"><span class="tag">D2 · Always Encrypted</span><span class="qn">25.</span>The NationalID column must be hidden from DBAs. The app looks up customers by exact NationalID. What encryption do you choose?
+<ol type="A"><li>TDE</li><li>Always Encrypted, randomized</li><li>Always Encrypted, deterministic</li><li>Dynamic data masking</li></ol>
+<details><summary>Show answer</summary><p class="ans">C</p>Deterministic allows equality lookups. Randomized would need enclaves.</details></div>
+
+<div class="q"><span class="tag">D2 · enclaves</span><span class="qn">26.</span>The app must run <code>WHERE LastName LIKE 'Sm%'</code> and range queries on Always Encrypted columns, and you want to encrypt existing columns in place without moving data to a client. What do you configure?
+<ol type="A"><li>Deterministic encryption with BIN2 collation</li><li>Always Encrypted with secure enclaves and enclave-enabled keys</li><li>Cell-level encryption with symmetric keys</li><li>TDE with CMK</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D2 · masking</span><span class="qn">27.</span>Yes/No about dynamic data masking:
+<ol type="a"><li>Masked data is encrypted on disk. (Y/N)</li><li>A user without UNMASK can sometimes infer masked values with WHERE clauses. (Y/N)</li><li>You can grant UNMASK on a single column in Azure SQL Database. (Y/N)</li></ol>
+<details><summary>Show answer</summary><p class="ans">No · Yes · Yes</p></details></div>
+
+<div class="q"><span class="tag">D2 · RLS</span><span class="qn">28.</span>A middle-tier app connects with one SQL login for all tenants. Each tenant must see only its rows, and inserts for another tenant must fail. What do you implement?
+<ol type="A"><li>A view per tenant</li><li>RLS security policy with a filter predicate and an AFTER INSERT block predicate using SESSION_CONTEXT</li><li>DDM on TenantId</li><li>A separate schema per tenant</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D2 · ledger</span><span class="qn">29.</span>Auditors require cryptographic proof that rows in a payments table weren't changed by anyone, including DBAs. Updates must still be possible, with history kept. What do you create?
+<ol type="A"><li>An append-only ledger table</li><li>An updatable ledger table with digests stored in immutable blob storage</li><li>A temporal table</li><li>CDC on the table</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p>Temporal tables keep history but are not tamper-evident.</details></div>
+
+<div class="q"><span class="tag">D2 · auditing</span><span class="qn">30.</span>You must audit all databases on a logical server, including databases created later, and query the logs with KQL. What do you configure?
+<ol type="A"><li>Database-level audit on each DB to a storage account</li><li>Server-level audit with Log Analytics as the destination</li><li>Extended Events session on each DB</li><li>CDC</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D2 · CT/CDC</span><span class="qn">31.</span>A sync process only needs to know <i>which rows</i> changed since the last sync, not the old values, with minimal overhead. What do you enable?
+<ol type="A"><li>CDC</li><li>Change tracking</li><li>Temporal tables</li><li>Ledger</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D2 · troubleshoot</span><span class="qn">32.</span>After geo-failover, an app using a SQL login (not contained) gets login failed on the new primary. Users exist in the database. What's the cause and fix?
+<ol type="A"><li>Firewall; add DB-level rule</li><li>The login on the secondary server is missing or has a different SID; create it with the same SID as the primary</li><li>TDE key missing</li><li>Query Store read-only</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p>Better long-term: contained users or Entra.</details></div>
+
+<h3>Domain 3 · Monitor &amp; optimize</h3>
+
+<div class="q"><span class="tag">D3 · metrics</span><span class="qn">33.</span>You need CPU and IO usage of an Azure SQL Database at 5-minute grain for the last 10 days to right-size it, using T-SQL. What do you query?
+<ol type="A"><li><code>sys.dm_db_resource_stats</code> in the user DB</li><li><code>sys.resource_stats</code> in master</li><li><code>sys.dm_os_performance_counters</code></li><li><code>sys.dm_exec_query_stats</code></li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p>dm_db_resource_stats only keeps about 1 hour at 15 s.</details></div>
+
+<div class="q"><span class="tag">D3 · metrics</span><span class="qn">34.</span>A Business Critical DB shows <code>LOG_RATE_GOVERNOR</code> as the top wait during nightly loads, and Log IO % is at 100. What's the best fix with no code changes?
+<ol type="A"><li>Add a nonclustered index</li><li>Scale up to more vCores (higher log rate limit) or use Hyperscale</li><li>Enable automatic tuning</li><li>Turn on RCSI</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p>Log rate is governed by the service objective.</details></div>
+
+<div class="q"><span class="tag">D3 · watcher</span><span class="qn">35.</span>You need a managed, low-latency monitoring solution for 50 Azure SQL databases and 3 managed instances with built-in dashboards and KQL access, without installing agents. What do you use?
+<ol type="A"><li>Database watcher</li><li>SQL Server Profiler</li><li>Intelligent Insights only</li><li>Perfmon on a jump box</li></ol>
+<details><summary>Show answer</summary><p class="ans">A</p></details></div>
+
+<div class="q"><span class="tag">D3 · XE</span><span class="qn">36.</span>You create an Extended Events session in Azure SQL Database with an event_file target. It fails to start. What's most likely missing?
+<ol type="A"><li><code>ON SERVER</code> scope</li><li>A database-scoped credential with a SAS token for the blob container</li><li>sysadmin rights</li><li>Trace flag 1222</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D3 · Query Store</span><span class="qn">37.</span><code>sys.database_query_store_options</code> shows <code>actual_state_desc = READ_ONLY</code> and <code>readonly_reason = 65536</code>. What do you do?
+<ol type="A"><li>Restart the database</li><li>Increase MAX_STORAGE_SIZE_MB and/or enable size-based cleanup, then set READ_WRITE</li><li>Lower compat level</li><li>Disable automatic tuning</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p>65536 = max storage reached.</details></div>
+
+<div class="q"><span class="tag">D3 · Query Store</span><span class="qn">38.</span>A vendor query's performance swings between 1 s and 40 s depending on the parameter. You can't change the code. Which two actions can fix it? (Choose two.)
+<ol type="A"><li>Add a Query Store hint <code>OPTION(RECOMPILE)</code> with <code>sp_query_store_set_hints</code></li><li>Force a good plan with <code>sp_query_store_force_plan</code></li><li>Rebuild all indexes daily</li><li>Increase Query Store size</li><li>Turn off auto update statistics</li></ol>
+<details><summary>Show answer</summary><p class="ans">A and B</p>Also: compat 160 to get PSP optimization.</details></div>
+
+<div class="q"><span class="tag">D3 · Query Store</span><span class="qn">39.</span>Which Query Store report do you open first to find queries whose duration changed a lot between executions (likely parameter sniffing)?
+<ol type="A"><li>Regressed Queries</li><li>Queries With High Variation</li><li>Overall Resource Consumption</li><li>Tracked Queries</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D3 · blocking</span><span class="qn">40.</span>Users report a hang. Which query finds the session at the head of a blocking chain?
+<ol type="A"><li><code>sys.dm_exec_requests</code> where <code>blocking_session_id &lt;&gt; 0</code>, then follow blocking_session_id to a session that is not itself blocked</li><li><code>sys.dm_db_index_usage_stats</code></li><li><code>sys.dm_db_resource_stats</code></li><li><code>sys.query_store_wait_stats</code> only</li></ol>
+<details><summary>Show answer</summary><p class="ans">A</p></details></div>
+
+<div class="q"><span class="tag">D3 · blocking</span><span class="qn">41.</span>Yes/No:
+<ol type="a"><li>READ_COMMITTED_SNAPSHOT is ON by default in Azure SQL Database. (Y/N)</li><li>With RCSI on, two UPDATEs on the same row no longer block each other. (Y/N)</li><li>RCSI increases tempdb (version store) usage. (Y/N)</li></ol>
+<details><summary>Show answer</summary><p class="ans">Yes · No · No</p>RCSI is enabled by default in Azure SQL Database and writers still take locks, so two UPDATEs to the same row can block. However, ADR is always enabled in Azure SQL Database and row versions are stored in the database Persistent Version Store (PVS), not the traditional tempdb version store. PVS consumes database storage. This answer is specific to Azure SQL Database.</details></div>
+
+<div class="q"><span class="tag">D3 · plans</span><span class="qn">42.</span>An execution plan shows an Index Seek on <code>IX_Customers_Email</code> followed by a Key Lookup that accounts for 85% of cost; the query returns Email, Name and City. What's the best index change?
+<ol type="A"><li>Add a new clustered index on Email</li><li>Recreate IX_Customers_Email with <code>INCLUDE (Name, City)</code></li><li>Add a filtered index on City</li><li>Rebuild the index</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D3 · plans</span><span class="qn">43.</span>A plan shows a CONVERT_IMPLICIT warning on <code>AccountNo</code> (varchar(20)) and an index scan. The app passes the parameter as nvarchar. What's the best fix?
+<ol type="A"><li>Change the app parameter type to varchar(20)</li><li>Add a nonclustered index on AccountNo</li><li>Update statistics with fullscan</li><li>Force parallelism</li></ol>
+<details><summary>Show answer</summary><p class="ans">A</p></details></div>
+
+<div class="q"><span class="tag">D3 · auto tuning</span><span class="qn">44.</span>Which automatic tuning option is available on Azure SQL Managed Instance?
+<ol type="A"><li>CREATE_INDEX</li><li>DROP_INDEX</li><li>FORCE_LAST_GOOD_PLAN</li><li>All three</li></ol>
+<details><summary>Show answer</summary><p class="ans">C</p>Index options are SQL Database only.</details></div>
+
+<div class="q"><span class="tag">D3 · auto tuning</span><span class="qn">45.</span>You want all 30 databases on a logical server to use automatic index creation, now and in future, with least effort. What do you do?
+<ol type="A"><li>Run ALTER DATABASE ... SET AUTOMATIC_TUNING on each DB weekly</li><li>Configure automatic tuning at the server level and set databases to inherit</li><li>Create an elastic job</li><li>Enable Intelligent Insights</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D3 · maintenance</span><span class="qn">46.</span>An index has 18% fragmentation and 50,000 pages. A second index has 45% fragmentation and 200,000 pages. According to common guidance, what do you do?
+<ol type="A"><li>Rebuild both</li><li>Reorganize the first, rebuild the second</li><li>Reorganize both</li><li>Nothing; Azure handles it</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D3 · maintenance</span><span class="qn">47.</span>A large index rebuild on Azure SQL Database keeps getting cut off by the maintenance window. Which option lets you pause and continue it later?
+<ol type="A"><li><code>WITH (ONLINE = ON, RESUMABLE = ON, MAX_DURATION = 60)</code></li><li><code>WITH (SORT_IN_TEMPDB = ON)</code></li><li><code>REORGANIZE WITH (LOB_COMPACTION = OFF)</code></li><li><code>WITH (FILLFACTOR = 80)</code></li></ol>
+<details><summary>Show answer</summary><p class="ans">A</p></details></div>
+
+<div class="q"><span class="tag">D3 · IQP</span><span class="qn">48.</span>Match the problem to the IQP feature: (1) table variable estimated as 1 row (2) parameter sniffing with skewed data (3) slow scalar UDF in SELECT list (4) MSTVF bad estimates. Features: a) scalar UDF inlining b) table variable deferred compilation c) interleaved execution d) PSP optimization
+<details><summary>Show answer</summary><p class="ans">1-b · 2-d · 3-a · 4-c</p></details></div>
+
+<div class="q"><span class="tag">D3 · scoped config</span><span class="qn">49.</span>After raising compat to 160 in Azure SQL Database, one report regresses because of batch mode on rowstore. Every other query improved. What's the least disruptive fix?
+<ol type="A"><li>Lower the compat level to 140</li><li><code>ALTER DATABASE SCOPED CONFIGURATION SET BATCH_MODE_ON_ROWSTORE = OFF</code>, or a Query Store hint <code>USE HINT('DISALLOW_BATCH_MODE')</code> for that query</li><li><code>sp_configure 'max degree of parallelism'</code></li><li><code>DBCC FREEPROCCACHE</code></li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p>The query-level hint is the most targeted option.</details></div>
+
+<div class="q"><span class="tag">D3 · Resource Governor</span><span class="qn">50.</span>On Azure SQL Managed Instance, ad-hoc reporting users must be limited to 30% CPU. What do you configure?
+<ol type="A"><li>Elastic pool per-DB max</li><li>Resource Governor pool, workload group and classifier function</li><li>Database-scoped MAXDOP = 1</li><li>Azure Policy</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<h3>Domain 4 · Automation</h3>
+
+<div class="q"><span class="tag">D4 · elastic jobs</span><span class="qn">51.</span>You must run an index-maintenance T-SQL script nightly on every database on three Azure SQL logical servers, except one scratch DB, including databases added later. Which solution?
+<ol type="A"><li>SQL Server Agent on each server</li><li>Elastic job agent with a target group of the three servers plus an exclude member for the scratch DB</li><li>An Azure Policy</li><li>Database Mail</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p>Server targets are enumerated at run time, so new DBs are included.</details></div>
+
+<div class="q"><span class="tag">D4 · elastic jobs</span><span class="qn">52.</span>Yes/No about elastic jobs:
+<ol type="a"><li>The job database is an Azure SQL Database. (Y/N)</li><li>Job steps should be idempotent because they may run more than once. (Y/N)</li><li>A user-assigned managed identity can be used to authenticate to target databases. (Y/N)</li></ol>
+<details><summary>Show answer</summary><p class="ans">Yes · Yes · Yes</p></details></div>
+
+<div class="q"><span class="tag">D4 · Agent</span><span class="qn">53.</span>On SQL Managed Instance, an Agent job fails but no one gets an email. Database Mail works for manual tests. What's most likely missing?
+<ol type="A"><li>A Logic App</li><li>An operator + job notification on failure, and Agent using the <code>AzureManagedInstance_dbmail_profile</code> profile</li><li>A CmdExec proxy</li><li>An elastic job agent</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D4 · Agent</span><span class="qn">54.</span>An Agent job started failing after a DBA left the company. History shows "unable to determine if the owner has server access". Fix?
+<ol type="A"><li>Restart SQL Agent</li><li>Change the job owner to a valid, stable login (e.g. a service login or sa)</li><li>Recreate the schedule</li><li>Increase job history size</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D4 · IaC</span><span class="qn">55.</span>Before running a Bicep deployment to production, you want to see which resources would be created, changed or deleted, without changing anything. Which command?
+<ol type="A"><li><code>az deployment group create --mode Complete</code></li><li><code>az deployment group what-if</code></li><li><code>az bicep build</code></li><li><code>az deployment group validate</code> only</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D4 · IaC</span><span class="qn">56.</span>A template deployment in <b>Complete</b> mode to a resource group that also holds a manually created test database. The template doesn't include the test DB. What happens?
+<ol type="A"><li>The test DB is left alone</li><li>The test DB is deleted</li><li>The deployment fails</li><li>The test DB is converted to serverless</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p>Incremental (default) would leave it.</details></div>
+
+<div class="q"><span class="tag">D4 · alerts</span><span class="qn">57.</span>You need an email and an automatic scale-up runbook when CPU on an Azure SQL Database stays above 90% for 15 minutes. What do you build?
+<ol type="A"><li>Activity log alert + action group</li><li>Metric alert rule (CPU percentage, 15-min window) with an action group containing email and an Automation runbook</li><li>Log alert on audit logs</li><li>Elastic job</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D4 · alerts</span><span class="qn">58.</span>You need to be notified whenever anyone deletes a database in the subscription. Which signal type?
+<ol type="A"><li>Metric</li><li>Activity log</li><li>Log search on SQLInsights</li><li>Query Store</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<h3>Domain 5 · HA/DR</h3>
+
+<div class="q"><span class="tag">D5 · strategy</span><span class="qn">59.</span>An Azure SQL Database needs DR to another region with RPO ≤ 5 seconds, automatic redirection of apps without connection-string changes after failover, and a read-only endpoint for reports. What do you implement?
+<ol type="A"><li>Geo-restore</li><li>Active geo-replication</li><li>Failover group with read-write and read-only listeners</li><li>Zone redundancy</li></ol>
+<details><summary>Show answer</summary><p class="ans">C</p>Geo-replication alone would require connection-string changes; zone redundancy is in-region only.</details></div>
+
+<div class="q"><span class="tag">D5 · backup</span><span class="qn">60.</span>Regulations require keeping a monthly backup for 7 years and a yearly backup for 10 years for an Azure SQL Database. What do you configure?
+<ol type="A"><li>PITR retention of 35 days</li><li>Long-term retention policy: M = P7Y (84 months), Y = P10Y</li><li>Geo-redundant backup storage</li><li>Daily BACPAC exports</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+
+<h3>Domain 4 · Automation (additional scenarios)</h3>
+<div class="q"><span class="tag">D4 · SQL Agent</span><span class="qn">61.</span>A SQL Server Agent PowerShell job step succeeds when run interactively by a DBA but fails when scheduled. The step accesses a protected network share. What should you investigate first?
+<ol type="A"><li>Change the database compatibility level</li><li>Run the step under an appropriately configured Agent proxy and credential, and verify share permissions for that identity</li><li>Enable Query Store</li><li>Change the job owner to sa without checking the step subsystem</li></ol><details><summary>Show answer</summary><p class="ans">B</p>Interactive execution uses the caller's security context; scheduled execution uses the Agent service account or a configured proxy. Grant only the permissions the job step requires.</details></div>
+<div class="q"><span class="tag">D4 · SQL Agent</span><span class="qn">62.</span>You need an operator to receive an email when a SQL Server Agent job fails. Which configuration is required?
+<ol type="A"><li>Create an operator, configure Database Mail, enable SQL Server Agent mail, and configure the job's failure notification</li><li>Create an Azure Activity Log alert only</li><li>Enable SQL Audit on the database</li><li>Configure a Query Store capture policy</li></ol><details><summary>Show answer</summary><p class="ans">A</p>Agent job notifications depend on Database Mail and an operator notification configured on the job. An operator alone is not enough.</details></div>
+<div class="q"><span class="tag">D4 · Automation</span><span class="qn">63.</span>A General Purpose Azure SQL Database must scale down to 2 vCores every night at 22:00 and back to 8 vCores at 06:00, with no stored passwords. What should you implement?
+<ol type="A"><li>An elastic job that runs <code>ALTER DATABASE ... MODIFY (SERVICE_OBJECTIVE = ...)</code> on the target database</li><li>An Azure Automation runbook (Set-AzSqlDatabase / az sql db update) on two schedules, running as the Automation account's managed identity with an Azure RBAC role such as SQL DB Contributor on the database</li><li>Serverless with auto-pause</li><li>An Activity Log alert</li></ol><details><summary>Show answer</summary><p class="ans">B</p>Scaling is a control-plane operation, so the identity needs Azure RBAC, not SQL permissions. Serverless scales automatically, but you can't pin it to a vCore count on a schedule. An elastic job could run the T-SQL, but the runbook with managed identity is the standard, secret-free answer.</details></div>
+<div class="q"><span class="tag">D4 · Bicep</span><span class="qn">64.</span>A resource-group deployment fails. You need the detailed error for the failed resource operation, not just the overall deployment status. Where should you look?
+<ol type="A"><li>SQL Query Store</li><li>Resource group → Deployments → deployment → Operation details, or the deployment operations CLI/PowerShell commands</li><li>Azure SQL error log only</li><li>Activity Log metrics chart only</li></ol><details><summary>Show answer</summary><p class="ans">B</p>Deployment operation details expose the failed resource operation and provider error. The Activity Log is useful for broader control-plane event history.</details></div>
+<div class="q"><span class="tag">D4 · Elastic jobs</span><span class="qn">65.</span>An elastic job targets 40 Azure SQL databases. It works on 38 but fails on two with permission errors. What is the most likely correction?
+<ol type="A"><li>Grant the job agent subscription Owner</li><li>Ensure the job identity/credential is provisioned as a database principal with the required permissions in every target database</li><li>Enable SQL Agent on each database</li><li>Move all databases into one elastic pool</li></ol><details><summary>Show answer</summary><p class="ans">B</p>Elastic job execution context must be authorized in each target. A target group does not automatically grant database permissions.</details></div>
+<div class="q"><span class="tag">D4 · Elastic jobs</span><span class="qn">66.</span>A nightly elastic job should include newly created tenant databases automatically. Which target-group design best meets this requirement?
+<ol type="A"><li>Hard-code each database name in the job script</li><li>Use a server-level target that enumerates databases at execution time, with appropriate exclusions where needed</li><li>Create one SQL Agent job per tenant</li><li>Use an Activity Log alert as the target group</li></ol><details><summary>Show answer</summary><p class="ans">B</p>Server-level target enumeration can include databases added after the job was configured. Validate exclusions and permissions to avoid unintended targets.</details></div>
+<div class="q"><span class="tag">D4 · Automation</span><span class="qn">67.</span>An Azure Automation runbook connects to Azure SQL Database using a managed identity. Authentication succeeds, but the runbook receives permission denied when executing a stored procedure. What should you do?
+<ol type="A"><li>Grant the Automation account subscription Owner</li><li>Create a database user for the managed identity and grant EXECUTE on the required procedure (or a narrowly scoped role)</li><li>Enable public network access for all Azure services</li><li>Store a SQL sysadmin password in the runbook</li></ol><details><summary>Show answer</summary><p class="ans">B</p>Successful Entra authentication does not confer data-plane permissions. Create the database principal and grant the minimum SQL permission required.</details></div>
+<div class="q"><span class="tag">D4 · Alerts</span><span class="qn">68.</span>You need an alert when an Azure SQL Database's storage percentage crosses a threshold. Which signal is the best fit?
+<ol type="A"><li>Metric alert on the storage percentage metric</li><li>Activity Log alert on database creation</li><li>SQL Audit event alert only</li><li>Query Store forced-plan event</li></ol><details><summary>Show answer</summary><p class="ans">A</p>Storage percentage is a platform metric. Use a metric alert and action group; choose aggregation and evaluation frequency appropriate to the threshold.</details></div>
+<h3>Domain 5 · HA/DR (additional scenarios)</h3>
+<div class="q"><span class="tag">D5 · test plan</span><span class="qn">69.</span>A production AG design meets the stated RPO/RTO on paper. Before go-live, which test provides the strongest evidence that the objectives are actually met?
+<ol type="A"><li>Confirm that the AG dashboard is green</li><li>Run a documented failover and failback exercise, measure data loss and recovery time, validate application connectivity and data consistency, and record results</li><li>Run DBCC CHECKDB on the primary only</li><li>Verify that backups exist without restoring them</li></ol><details><summary>Show answer</summary><p class="ans">B</p>HA/DR must be tested end-to-end. Measure achieved RPO and RTO, validate the application and data, test failback, and document operational steps and gaps.</details></div>
+<div class="q"><span class="tag">D5 · AG</span><span class="qn">70.</span>An AG spans two Azure regions. The business requires zero data loss for planned failover and accepts possible data loss during a regional disaster. Which configuration best matches the requirement?
+<ol type="A"><li>Asynchronous commit for all replicas</li><li>Synchronous commit for the planned-failover partner when latency and quorum design support it; asynchronous commit for the distant DR replica</li><li>Disable automatic seeding</li><li>Use log shipping with a 24-hour backup interval</li></ol><details><summary>Show answer</summary><p class="ans">B</p>Synchronous commit can provide zero-data-loss planned failover when the secondary is synchronized. Long-distance DR commonly uses asynchronous commit to avoid imposing WAN latency on primary commits; it can have nonzero RPO.</details></div>
+<div class="q"><span class="tag">D5 · failover group</span><span class="qn">71.</span>An Azure SQL Database failover group has an automatic failover policy with a configured grace period. What does the grace period control?
+<ol type="A"><li>How long PITR backups are retained</li><li>How long the primary outage/condition is tolerated before automatic failover is initiated</li><li>The replication frequency of every transaction</li><li>The DNS TTL of the application server</li></ol><details><summary>Show answer</summary><p class="ans">B</p>The policy uses the grace period to avoid failing over for short interruptions. It is not a guarantee of a fixed RTO.</details></div>
+<div class="q"><span class="tag">D5 · geo-replication</span><span class="qn">72.</span>An Azure SQL Database active geo-replication secondary is asynchronous. A regional outage occurs and the secondary has not received the latest transactions. Which statement is correct?
+<ol type="A"><li>Forced failover always guarantees zero data loss</li><li>Forced failover can lose transactions that had not replicated; assess replication lag and business RPO</li><li>Geo-replication automatically replays transactions from the primary's transaction log after the primary is destroyed</li><li>Failover is impossible unless the primary is reachable</li></ol><details><summary>Show answer</summary><p class="ans">B</p>Asynchronous replication can lag. Forced failover prioritizes availability and can incur data loss; planned failover while the primary is available can synchronize first.</details></div>
+<div class="q"><span class="tag">D5 · log shipping</span><span class="qn">73.</span>You are configuring log shipping to a secondary server. The secondary must remain queryable between log restores, with the least disruption to restore operations. Which restore mode should you choose?
+<ol type="A"><li>WITH RECOVERY after every log backup</li><li>WITH STANDBY, using an undo file</li><li>WITH REPLACE and no recovery</li><li>Snapshot isolation</li></ol><details><summary>Show answer</summary><p class="ans">B</p>STANDBY allows read-only access between restores by rolling back uncommitted transactions to an undo file. Users are disconnected while each log restore is applied.</details></div>
+<div class="q"><span class="tag">D5 · backup restore</span><span class="qn">74.</span>A team claims its backup strategy is validated because all scheduled backups report success. What additional activity is essential?
+<ol type="A"><li>Restore backups periodically to an isolated target and validate database consistency, application usability, and achieved recovery time</li><li>Increase backup compression only</li><li>Disable CHECKSUM to improve speed</li><li>Delete older backups after each successful full backup</li></ol><details><summary>Show answer</summary><p class="ans">A</p>A successful backup job does not prove recoverability. Test restore procedures, keys/credentials, dependencies, consistency, and measured RTO.</details></div>
+<div class="q"><span class="tag">D5 · MI Link</span><span class="qn">75.</span>An organization needs bidirectional failover between SQL Server 2025 and Azure SQL Managed Instance using MI Link. Which MI update policy is compatible with this two-way scenario?
+<ol type="A"><li>Always-up-to-date only</li><li>SQL Server 2022 only</li><li>SQL Server 2025 update policy</li><li>Any update policy; version alignment is irrelevant</li></ol><details><summary>Show answer</summary><p class="ans">C</p>For bidirectional role reversal/failback, the MI update policy must match the SQL Server major version: SQL Server 2025 ↔ MI with SQL Server 2025 policy. Always-up-to-date does not provide that version-aligned bidirectional path.</details></div>
+<div class="q"><span class="tag">D5 · quorum</span><span class="qn">76.</span>A two-node WSFC on Azure VMs loses one node. The remaining node also loses connectivity to the witness. What determines whether the remaining node can keep the cluster online?
+<ol type="A"><li>The number of databases in the AG</li><li>Whether the remaining node retains quorum under the configured quorum mode and witness votes</li><li>The SQL Server compatibility level</li><li>Whether the AG uses automatic seeding</li></ol><details><summary>Show answer</summary><p class="ans">B</p>Cluster availability depends on quorum votes and witness configuration. Design and test quorum for the actual failure domains; a witness is not a substitute for a third data replica.</details></div>
+<div class="q"><span class="tag">D5 · zone redundancy</span><span class="qn">77.</span>A team wants Azure SQL Database zone redundancy in the General Purpose vCore tier. Which prerequisite must be checked in addition to regional availability-zone support?
+<ol type="A"><li>Use standard-series (Gen5) hardware</li><li>Use DTU Standard S3</li><li>Enable a SQL Server Agent job</li><li>Configure a failover group in a second region</li></ol><details><summary>Show answer</summary><p class="ans">A</p>General Purpose zone-redundant configurations require standard-series (Gen5) hardware. Hyperscale has its own hardware and backup-storage prerequisites.</details></div>
+<div class="q"><span class="tag">D5 · backup storage</span><span class="qn">78.</span>An Azure SQL Database was created with <b>locally redundant (LRS)</b> backup storage to save cost. During a regional outage the team tries to geo-restore it in the paired region and can't. What should have been configured?
+<ol type="A"><li>Long-term retention</li><li>Geo-redundant (GRS) or geo-zone-redundant (GZRS) backup storage</li><li>Zone-redundant compute</li><li>A longer PITR retention</li></ol><details><summary>Show answer</summary><p class="ans">B</p>Geo-restore uses geo-replicated backups. With LRS or ZRS backup storage, backups never leave the region.</details></div>
+<div class="q"><span class="tag">D5 · AG</span><span class="qn">79.</span>After every AG failover on SQL Server 2022, applications fail because SQL logins and Agent jobs exist only on the old primary. You want them to fail over with the databases with the least ongoing effort. What should you use?
+<ol type="A"><li>A distributed availability group</li><li>A contained availability group</li><li>Log shipping of master and msdb</li><li>A Basic availability group</li></ol><details><summary>Show answer</summary><p class="ans">B</p>A contained AG (SQL Server 2022+) has its own master and msdb, so logins, permissions and Agent jobs move with it.</details></div>
+<div class="q"><span class="tag">D5 · failover group</span><span class="qn">80.</span>You run a quarterly DR drill on an Azure SQL Database failover group while both regions are healthy. You must not lose any committed transactions. Which failover do you run?
+<ol type="A"><li>Forced failover (<code>--allow-data-loss</code>)</li><li>Planned (friendly) failover</li><li>Geo-restore to the secondary region</li><li>Point-in-time restore</li></ol><details><summary>Show answer</summary><p class="ans">B</p>A planned failover synchronizes the secondary before switching roles, so no data is lost. Forced failover is for when the primary is unavailable and may lose data.</details></div>
+<h3>Domain 2 · Security extension</h3>
+<div class="q"><span class="tag">D2 · SSMS permissions</span><span class="qn">81.</span>A reporting user must read one table only. In SSMS, which approach follows least privilege?
+<ol type="A"><li>Add the user to <code>db_datareader</code></li><li>Create a custom database role, grant <code>SELECT</code> on the required table, and add the user to that role</li><li>Add the user to <code>db_owner</code></li><li>Grant <code>CONTROL</code> on the database</li></ol><details><summary>Show answer</summary><p class="ans">B</p>Use a custom role and object-level grant. In SSMS, configure the role membership and the table permission through the role's Properties → Securables. Broad fixed roles grant more access than required.</details></div>
+<div class="q"><span class="tag">D2 · classification</span><span class="qn">82.</span>Compliance wants every query that returns the <code>Customers.Email</code> column to be identifiable in the audit logs as access to confidential data. Which two actions are required? (Choose two.)
+<ol type="A"><li>Classify the column, for example <code>ADD SENSITIVITY CLASSIFICATION TO dbo.Customers.Email WITH (LABEL = 'Confidential')</code></li><li>Enable auditing for the database or server</li><li>Apply dynamic data masking to the column</li><li>Enable change tracking</li><li>Encrypt the column with Always Encrypted</li></ol><details><summary>Show answer</summary><p class="ans">A and B</p>With classification in place, audit records include <code>data_sensitivity_information</code> for queries that return classified columns. Masking and encryption don't mark audit records.</details></div>
+
+<h3>Bonus HA/DR set</h3>
+
+<div class="q"><span class="tag">D5 · geo</span><span class="qn">B1.</span>Yes/No:
+<ol type="a"><li>Active geo-replication is supported on Azure SQL Managed Instance. (Y/N)</li><li>A failover group on MI includes all user databases on the instance. (Y/N)</li><li>Active geo-replication supports up to four readable secondaries. (Y/N)</li></ol>
+<details><summary>Show answer</summary><p class="ans">No · Yes · Yes</p></details></div>
+
+<div class="q"><span class="tag">D5 · restore</span><span class="qn">B2.</span>At 10:42 someone ran DELETE without WHERE on an Azure SQL Database at 10:40. How do you recover with minimal data loss?
+<ol type="A"><li><code>RESTORE DATABASE ... WITH STOPAT</code></li><li>Point-in-time restore to a new database at 10:39, then copy missing rows back (or swap names)</li><li>Geo-restore</li><li>Failover the failover group</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D5 · AG on VM</span><span class="qn">B3.</span>You deploy a 2-node AG on Azure VMs in a <b>single subnet</b> using SQL Server 2019 CU8+. Clients can't reach the listener after failover. Which two solutions fix connectivity? (Choose two.)
+<ol type="A"><li>Configure a Distributed Network Name (DNN) listener</li><li>Configure a Standard Azure Load Balancer with floating IP and a health probe port set on the cluster IP</li><li>Enable accelerated networking</li><li>Add a disk witness</li></ol>
+<details><summary>Show answer</summary><p class="ans">A and B</p>Or redeploy across multiple subnets, which needs neither.</details></div>
+
+<div class="q"><span class="tag">D5 · quorum</span><span class="qn">B4.</span>Which quorum witness is recommended for a WSFC on Azure VMs with no shared storage?
+<ol type="A"><li>Disk witness</li><li>Cloud witness (Azure Storage account)</li><li>No witness</li><li>A third VM with a file share in the same zone</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D5 · FCI</span><span class="qn">B5.</span>You need an FCI on Azure VMs that behaves most like an on-prem SAN with SCSI persistent reservations. Which storage?
+<ol type="A"><li>Storage Spaces Direct</li><li>Azure shared disks</li><li>Premium file share</li><li>Azure NetApp Files only</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D5 · backup URL</span><span class="qn">B6.</span>You back up a 6 TB database on an Azure VM to URL and it fails at the block-blob size limit. What helps?
+<ol type="A"><li>Use page blobs</li><li>Stripe across multiple URLs and set MAXTRANSFERSIZE = 4194304 and BLOCKSIZE = 65536</li><li>Disable compression</li><li>Use COPY_ONLY</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D5 · strategy</span><span class="qn">B7.</span>Cheapest option for an Azure SQL Database that can tolerate RPO 1 hour and RTO 12 hours for a regional outage?
+<ol type="A"><li>Failover group</li><li>Geo-restore from geo-redundant backup storage</li><li>Active geo-replication</li><li>Hyperscale named replica</li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<div class="q"><span class="tag">D5 · monitor</span><span class="qn">B8.</span>Which DMV shows replication lag in seconds for active geo-replication on the primary?
+<ol type="A"><li><code>sys.dm_hadr_cluster</code></li><li><code>sys.dm_geo_replication_link_status</code></li><li><code>sys.dm_db_resource_stats</code></li><li><code>sys.dm_os_wait_stats</code></li></ol>
+<details><summary>Show answer</summary><p class="ans">B</p></details></div>
+
+<!-- ================================================================ -->
+<h2 id="ready">Readiness checklist</h2>
+<p>Tick when you can explain it without notes. Ticks are saved in this browser.</p>
+<ul class="check" id="checklist">
+<li><label><input type="checkbox"> I can pick SQL DB vs MI vs VM vs Arc vs Fabric from a requirement list</label></li>
+<li><label><input type="checkbox"> I know DTU vs vCore, GP/BC/Hyperscale differences, serverless rules, AHB limits</label></li>
+<li><label><input type="checkbox"> I can choose online vs offline migration per target (SQL DB / MI / VM) and explain LRS and MI link</label></li>
+<li><label><input type="checkbox"> I can write partition function/scheme/SWITCH and estimate compression</label></li>
+<li><label><input type="checkbox"> I can set an Entra admin and create users FROM EXTERNAL PROVIDER, incl. managed identity</label></li>
+<li><label><input type="checkbox"> In SSMS, I can create a user, add role membership, grant object/schema permissions, inspect effective permissions, and explain DENY precedence</label></li>
+<li><label><input type="checkbox"> I know server vs DB firewall rules, service endpoint vs private endpoint, connection policies</label></li>
+<li><label><input type="checkbox"> I can choose TDE vs Always Encrypted (det/rand/enclaves) vs DDM vs RLS vs Ledger</label></li>
+<li><label><input type="checkbox"> I know where audits go (Storage, Log Analytics, Event Hubs) and server vs DB scope</label></li>
+<li><label><input type="checkbox"> I know which monitoring source to use (resource_stats DMVs, metrics, diagnostic logs, database watcher, Intelligent Insights, XE)</label></li>
+<li><label><input type="checkbox"> I can configure Query Store, fix READ_ONLY, force plans, and add Query Store hints</label></li>
+<li><label><input type="checkbox"> I know automatic tuning options per platform and IQP features per compat level</label></li>
+<li><label><input type="checkbox"> I can create an elastic job end-to-end (agent, job DB, target group, job, step, identity)</label></li>
+<li><label><input type="checkbox"> I can read a Bicep file and know what-if, incremental vs complete, and where to find deployment errors</label></li>
+<li><label><input type="checkbox"> I can build a metric/log/activity-log alert with an action group</label></li>
+<li><label><input type="checkbox"> I can pick HA/DR from RPO/RTO and explain geo-replication vs failover groups</label></li>
+<li><label><input type="checkbox"> I know PITR/LTR/geo-restore limits and backup-to-URL T-SQL</label></li>
+<li><label><input type="checkbox"> I know AG listener options on Azure VMs (multi-subnet, DNN, load balancer) and FCI storage options</label></li>
+<li><label><input type="checkbox"> I can write and execute an HA/DR test plan, including failover, failback, validation, and measured RPO/RTO</label></li>
+<li><label><input type="checkbox"> I can explain ADR/PVS versus tempdb version store and all three MI update policies</label></li>
+<li><label><input type="checkbox"> Hands-on: PITR restore of my lab DB to a new DB (then delete it)</label></li>
+<li><label><input type="checkbox"> Hands-on: Query Store reports on my lab DB + one forced plan</label></li>
+<li><label><input type="checkbox"> Hands-on: DB-level firewall rule via T-SQL; Entra user created from a group</label></li>
+<li><label><input type="checkbox"> Scored 85%+ twice on Microsoft's official Practice Assessment</label></li>
+<li><label><input type="checkbox"> Took the exam sandbox demo</label></li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Official study guide and skills outline (as of 27 Oct 2026): <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300">learn.microsoft.com/…/study-guides/dp-300</a></li>
+<li>Certification page: <a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-database-administrator-associate/">Azure Database Administrator Associate</a></li>
+<li>Current official Practice Assessment: <a href="https://aka.ms/DP300-PA">AI Skills Navigator · DP-300</a>. The legacy Learn assessment remains available at <a href="https://aka.ms/DP300-LearnPA">aka.ms/DP300-LearnPA</a> but is no longer updated.</li>
+<li>ADR and Persistent Version Store: <a href="https://learn.microsoft.com/en-us/sql/relational-databases/accelerated-database-recovery-concepts">ADR concepts</a> · <a href="https://learn.microsoft.com/en-us/sql/relational-databases/accelerated-database-recovery-management">Manage ADR</a></li>
+<li>MI update policies: <a href="https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/update-policy">SQL Server 2022, SQL Server 2025, and Always-up-to-date</a></li>
+<li>TLS 1.3: <a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/networking/tls-1-3">SQL Server TLS 1.3 support</a></li>
+<li>Zone redundancy: <a href="https://learn.microsoft.com/en-us/azure/reliability/reliability-sql-database">Azure SQL Database reliability and prerequisites</a></li>
+<li>Exam sandbox (try the interface): <a href="https://aka.ms/examdemo">aka.ms/examdemo</a> · Exam Prep video: <a href="https://aka.ms/DP300-ExamPrep">aka.ms/DP300-ExamPrep</a></li>
+<li>Microsoft Learn docs to check limits: Azure SQL Database resource limits, Automated backups, Failover groups overview, Active geo-replication, Automatic tuning, Intelligent query processing, Always Encrypted with secure enclaves, Ledger overview, Elastic jobs, HADR for SQL Server on Azure VMs.</li>
+</ul>
+<p class="sub">This v2 revision corrects the identified RCSI/PVS, MI update-policy, TLS 1.3, zone-redundancy, exam-format, and DTU-sizing issues; adds SSMS GUI permissions guidance and 22 additional practice questions. Limits and product names change. When this guide and Microsoft Learn disagree, Microsoft Learn wins. During the exam, Microsoft Learn is the one site you can open.</p>
+</main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="toolbar">
+  <button id="menuBtn" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+  <button type="button" id="showAll">Show answers</button>
+  <button type="button" id="hideAll">Hide answers</button>
+</div>
+
+<script>
+  (function () {
+    // Wide tables scroll sideways on small screens instead of widening the page
+    document.querySelectorAll('main table').forEach(function (t) {
+      var w = document.createElement('div'); w.className = 'tscroll';
+      t.parentNode.insertBefore(w, t); w.appendChild(t);
+      var n = t.rows[0] ? t.rows[0].cells.length : 0;
+      if (n >= 5) t.classList.add('wide'); else if (n >= 3) t.classList.add('mid');
+    });
+    function markScroll() {
+      document.querySelectorAll('.tscroll').forEach(function (w) { w.classList.toggle('more', w.scrollWidth > w.clientWidth + 2); });
+    }
+    markScroll();
+    window.addEventListener('resize', markScroll);
+    // Contents drawer (tablets and phones)
+    var body = document.body, btn = document.getElementById('menuBtn');
+    function setMenu(open) { body.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    btn.addEventListener('click', function () { setMenu(!body.classList.contains('menu-open')); });
+    document.getElementById('scrim').addEventListener('click', function () { setMenu(false); });
+    document.querySelectorAll('#toc a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    document.getElementById('showAll').addEventListener('click', function () { document.querySelectorAll('details').forEach(function (d) { d.open = true; }); });
+    document.getElementById('hideAll').addEventListener('click', function () { document.querySelectorAll('details').forEach(function (d) { d.open = false; }); });
+  })();
+  (function () {
+    var key = 'dp300-checklist';
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+    document.querySelectorAll('#checklist input').forEach(function (box, i) {
+      box.checked = !!saved[i];
+      box.addEventListener('change', function () {
+        saved[i] = box.checked;
+        try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {}
+      });
+    });
+  })();
+</script>
+</body>
+</html>
