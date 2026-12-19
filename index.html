@@ -852,7 +852,7 @@ Azure SQL Database has Accelerated Database Recovery (ADR) enabled. Its row vers
 <h3 id="d4-agent">SQL Server Agent (MI and VMs)</h3>
 <ul>
 <li>Available on <b>SQL Server on VMs</b> and <b>Managed Instance</b>. Not on SQL Database.</li>
-<li>MI differences: Agent is always running (you can't stop it). Job steps can be T-SQL, SSIS and replication; <b>CmdExec and PowerShell steps are not supported</b>. Agent notifications use the Database Mail profile named <b><code>AzureManagedInstance_dbmail_profile</code></b>. Alerts on error number and severity work.</li>
+<li>MI differences: Agent is always running (you can't stop it). Job steps can be T-SQL, SSIS and replication (not merge replication). Microsoft's pages conflict on OS command and PowerShell steps, so don't rely on either answer. Agent notifications use the Database Mail profile named <b><code>AzureManagedInstance_dbmail_profile</code></b>. <b>SQL Agent alerts and proxies are not supported on MI</b>; email notifications to operators are.</li>
 <li>Objects: jobs, steps, schedules (shared across jobs), operators, alerts (on error number, severity, perf condition, WMI), proxies + credentials.</li>
 <li>Notifications: Database Mail profile + Agent mail profile enabled (on VMs: SQL Agent properties → Alert System); operator; job's Notifications page (on failure/success/completion).</li>
 </ul>
